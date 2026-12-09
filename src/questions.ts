@@ -1,0 +1,15 @@
+export type Q={id:string;category:string;prompt:string;reveal:string;answers:{a:string;aliases?:string[];p:number;t:string}[]};
+export const bank:Q[]=[
+{id:'town',category:'TOWN',prompt:'What is the name of the historic mill village within Poolesville?',reveal:'Seneca',answers:[{a:'Seneca',p:100,t:'Ultra rare'},{a:'Seneca Creek',aliases:['Seneca Creek State Park'],p:70,t:'Very rare'}]},
+{id:'school',category:'SCHOOL',prompt:'What are the three specialty programs at Poolesville High School?',reveal:'Humanities, Global Ecology, and Science, Mathematics & Computer Science',answers:[{a:'Humanities',p:35,t:'Uncommon'},{a:'Global Ecology',p:35,t:'Uncommon'},{a:'Science Mathematics and Computer Science',aliases:['SMCS','Science Math Computer Science'],p:30,t:'Uncommon'}]},
+{id:'river',category:'GEOGRAPHY',prompt:'Which river forms much of the Maryland–Virginia border near Poolesville?',reveal:'The Potomac River',answers:[{a:'Potomac',aliases:['Potomac River'],p:10,t:'Common'}]},
+{id:'park',category:'LOCAL',prompt:'What is the name of the large national park just west of Poolesville?',reveal:'Chesapeake and Ohio Canal National Historical Park',answers:[{a:'C&O Canal',aliases:['Chesapeake and Ohio Canal','Chesapeake and Ohio Canal National Historical Park','Canal'],p:65,t:'Rare'}]},
+{id:'mascot',category:'SCHOOL',prompt:'What is Poolesville High School’s mascot?',reveal:'Falcons',answers:[{a:'Falcon',aliases:['Falcons'],p:10,t:'Common'}]},
+{id:'county',category:'MARYLAND',prompt:'Poolesville is located in which Maryland county?',reveal:'Montgomery County',answers:[{a:'Montgomery',aliases:['Montgomery County'],p:10,t:'Common'}]},
+{id:'trail',category:'LOCAL',prompt:'What historic towpath runs along the Potomac near Poolesville?',reveal:'The C&O Canal Towpath',answers:[{a:'C&O Canal Towpath',aliases:['Towpath','Chesapeake and Ohio Canal Towpath','C and O Canal Towpath'],p:75,t:'Very rare'}]},
+{id:'monocacy',category:'HISTORY',prompt:'What 1864 Civil War battle took place northeast of Poolesville?',reveal:'The Battle of Monocacy',answers:[{a:'Monocacy',aliases:['Battle of Monocacy'],p:100,t:'Ultra rare'}]},
+{id:'riverpark',category:'LOCAL',prompt:'Name the state park along the Potomac near Poolesville known for its historic canal ruins.',reveal:'Seneca Creek State Park',answers:[{a:'Seneca Creek State Park',aliases:['Seneca Creek'],p:55,t:'Rare'}]},
+{id:'countyseat',category:'MARYLAND',prompt:'What is the county seat of Montgomery County?',reveal:'Rockville',answers:[{a:'Rockville',p:10,t:'Common'}]},
+{id:'schoolyear',category:'SCHOOL',prompt:'What bird is featured in Poolesville High School’s school identity?',reveal:'Falcon',answers:[{a:'Falcon',aliases:['Falcons'],p:10,t:'Common'}]},
+{id:'md',category:'MARYLAND',prompt:'What number state was Maryland admitted to the Union?',reveal:'7th',answers:[{a:'7',aliases:['7th','seventh','seven'],p:45,t:'Uncommon'}]}
+];

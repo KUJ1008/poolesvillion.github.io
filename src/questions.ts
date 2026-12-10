@@ -157,7 +157,7 @@ const makeTestQuestion = (id: string, category: string, prompt: string, familiar
   id, category, prompt, examples: familiar.slice(0, 3).join(', '),
   answers: [
     ...familiar.map((answer, i) => ({ answer, points: [10, 10, 30, 30, 60, 60][i], tier: ['PLANKTON', 'PLANKTON', 'SCHOOLER', 'SCHOOLER', 'RARE', 'RARE'][i] })),
-    ...deepCuts.map(answer => ({ answer, points: 85, tier: 'DEEP CUT' })),
+    ...deepCuts.slice(0, 13).map(answer => ({ answer, points: 85, tier: 'DEEP CUT' })),
     { answer: gem, points: 100, tier: 'ONE IN A POOLESVILLION' }
   ]
 });

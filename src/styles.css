@@ -284,3 +284,15 @@ footer{width:calc(100% - 48px);max-width:1500px;height:38px;margin:auto;border-t
 .reveal-hud{border-left-color:#d5a12e!important}
 .reveal-hud b{color:#f0c65b!important}
 @media(max-width:700px){.falcon-marker,.reveal-falcon{width:142px;height:96px;margin-left:-71px}.world-scroll .pixel-plane{width:78px!important;height:34px!important}.world-scroll .pixel-balloon{width:42px!important;height:60px!important}}
+
+
+/* Single-image altitude panorama: reveal only one vertical slice at a time. */
+.flight-world,.reveal-world{position:relative!important;overflow:hidden!important;background:#1679bd!important;isolation:isolate!important}
+.world-scroll{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:auto!important;width:100%!important;height:500%!important;overflow:visible!important;will-change:transform!important;transition:transform 1.15s cubic-bezier(.18,.72,.2,1)!important;background:transparent!important}
+.world-panorama{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;image-rendering:pixelated;user-select:none;pointer-events:none}
+.world-scroll>*:not(.world-panorama){display:none!important}
+.falcon-marker,.reveal-falcon{z-index:12!important;transition:top 1.15s cubic-bezier(.18,.72,.2,1)!important}
+.falcon-marker{left:50%!important}
+.reveal-falcon{left:50%!important}
+.altitude-scale,.flight-caption{z-index:14!important}
+@media(prefers-reduced-motion:reduce){.world-scroll,.falcon-marker,.reveal-falcon{transition:none!important}}

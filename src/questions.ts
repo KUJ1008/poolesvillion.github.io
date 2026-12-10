@@ -133,3 +133,43 @@ export const bank: Question[] = [
     ]
   }
 ];
+
+const makeTestQuestion = (id: string, category: string, prompt: string, familiar: string[], deepCuts: string[], gem: string): Question => ({
+  id, category, prompt, examples: familiar.slice(0, 3).join(', '),
+  answers: [
+    ...familiar.map((answer, i) => ({ answer, points: [10, 10, 30, 30, 60, 60][i], tier: ['PLANKTON', 'PLANKTON', 'SCHOOLER', 'SCHOOLER', 'RARE', 'RARE'][i] })),
+    ...deepCuts.map(answer => ({ answer, points: 85, tier: 'DEEP CUT' })),
+    { answer: gem, points: 100, tier: 'ONE IN A POOLESVILLION' }
+  ]
+});
+
+export const testRunTwo: Question[] = [
+  makeTestQuestion('run2-us-museums','CULTURE · MUSEUMS','Name a museum in the United States.',
+    ['The Metropolitan Museum of Art','Smithsonian National Air and Space Museum','American Museum of Natural History','National Gallery of Art','Getty Center','Field Museum'],
+    ['The Frick Collection','Hirshhorn Museum','National Museum of the American Indian','Isabella Stewart Gardner Museum','The Barnes Foundation','The Menil Collection','Cleveland Museum of Art','Nelson-Atkins Museum of Art','Crystal Bridges Museum of American Art','The Morgan Library & Museum','Museum of the Moving Image','National Museum of Mexican Art','Heard Museum','Mütter Museum','Museum of Jurassic Technology','Bata Shoe Museum'],
+    'National Museum of Wildlife Art'),
+  makeTestQuestion('run2-islands','WORLD · GEOGRAPHY','Name an island in the Caribbean.',
+    ['Jamaica','Cuba','Puerto Rico','Hispaniola','Barbados','Trinidad'],
+    ['Saba','Bequia','Nevis','Carriacou','Montserrat','Anegada','Culebra','Vieques','Bonaire','Curaçao','Tobago Cays','Marie-Galante','Dominica','Saint-Barthélemy','Canouan','Mayreau','Redonda','Little Cayman','Inagua','Bimini','Salt Cay','Aves Island'],
+    'Navassa Island'),
+  makeTestQuestion('run2-spacecraft','SCIENCE · SPACE','Name a spacecraft or space probe.',
+    ['Voyager 1','Voyager 2','Hubble Space Telescope','James Webb Space Telescope','Apollo 11','Perseverance'],
+    ['Pioneer 10','Pioneer 11','Cassini-Huygens','Juno','New Horizons','OSIRIS-REx','Hayabusa2','Dawn','Magellan','Mariner 10','Galileo spacecraft','Rosetta','Stardust','Deep Impact','MESSENGER','Lunar Prospector','Akatsuki','BepiColombo','Lucy','Psyche','Venera 7','IKAROS'],
+    'ISEE-3'),
+  makeTestQuestion('run2-dinosaurs','SCIENCE · PALEONTOLOGY','Name a dinosaur genus.',
+    ['Tyrannosaurus','Triceratops','Stegosaurus','Velociraptor','Brachiosaurus','Ankylosaurus'],
+    ['Pachycephalosaurus','Parasaurolophus','Ouranosaurus','Carnotaurus','Therizinosaurus','Dilophosaurus','Deinonychus','Maiasaura','Edmontosaurus','Corythosaurus','Amargasaurus','Gallimimus','Plateosaurus','Oviraptor','Protoceratops','Psittacosaurus','Giganotosaurus','Suchomimus','Microraptor','Saurolophus','Styracosaurus','Dreadnoughtus'],
+    'Yi qi'),
+  makeTestQuestion('run2-boardgames','GAMES · TABLETOP','Name a modern board game.',
+    ['Catan','Ticket to Ride','Carcassonne','Pandemic','Codenames','Azul'],
+    ['Wingspan','Root','Spirit Island','The Crew','PARKS','The Quacks of the Quedlinburg','Viticulture','Concordia','Everdell','The Castles of Burgundy','Terraforming Mars','Brass: Birmingham','The Search for Planet X','Ark Nova','Tzolk’in','Clank!','Cascadia','Heat: Pedal to the Metal','Dune: Imperium','Lost Ruins of Arnak','Great Western Trail','The Isle of Cats'],
+    'John Company'),
+  makeTestQuestion('run2-literature','LITERATURE · BOOKS','Name a novel by a 19th-century author.',
+    ['Pride and Prejudice','Frankenstein','Jane Eyre','Moby-Dick','Dracula','Great Expectations'],
+    ['The Woman in White','The Moonstone','Middlemarch','Silas Marner','The Scarlet Letter','The Last of the Mohicans','The Red and the Black','The Betrothed','The Count of Monte Cristo','Dead Souls','Fathers and Sons','The Mill on the Floss','The House of the Seven Gables','The Picture of Dorian Gray','The King in Yellow','The Awakening','The Island of Doctor Moreau','The Three Musketeers','The Sorrows of Young Werther','Erewhon','The Mysterious Island','The Tenant of Wildfell Hall'],
+    'The Life and Opinions of Tristram Shandy'),
+  makeTestQuestion('run2-maryland-state-parks','MARYLAND · OUTDOORS','Name a Maryland state park.',
+    ['Patapsco Valley State Park','Seneca Creek State Park','Gunpowder Falls State Park','Rock Creek Regional Park','Assateague State Park','Cunningham Falls State Park'],
+    ['Swallow Falls State Park','Herrington Manor State Park','Tuckahoe State Park','Calvert Cliffs State Park','Greenbrier State Park','New Germany State Park','Sandy Point State Park','Point Lookout State Park','Elk Neck State Park','Rocks State Park','Gathland State Park','Deep Creek Lake State Park','Martinak State Park','Pocomoke River State Park','Smallwood State Park','Fort Frederick State Park','Susquehanna State Park','North Point State Park','Gambrill State Park','Wye Oak State Park','Casselman River Bridge State Park','Dan’s Mountain State Park'],
+    'Wolf Den Run State Park')
+];

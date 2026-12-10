@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ArrowRight, Copy } from 'lucide-react';
 import { bank, type Question } from './questions';
 
@@ -104,7 +104,7 @@ export default function App() {
     setScreen('play');
   };
 
-  const submit = (event: React.FormEvent) => {
+  const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!game || !question || !answer.trim() || game.done || Date.now() >= game.deadline) return;
     const raw = answer.trim();

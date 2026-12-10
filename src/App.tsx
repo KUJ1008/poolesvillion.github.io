@@ -252,7 +252,7 @@ export default function App() {
             <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
           </div>
           <div className="altitude-scale"><span>HIGH ALTITUDE</span><span>80,000 FT</span><span>60,000 FT</span><span>40,000 FT</span><span>20,000 FT</span><span>TAKEOFF</span></div>
-          <div className="falcon-marker" style={{ top: `calc(76% - ${altitude * 0.58}%)` }}><Falcon/></div>
+          <div className="falcon-marker" style={{ top: `calc(62% - ${altitude * 0.44}%)` }}><Falcon/></div>
           <div className="flight-caption"><b>ALTITUDE GAIN</b><span>+{total} FT</span></div>
         </div>
         <div className="prompt-panel">
@@ -275,7 +275,7 @@ export default function App() {
             <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/>
             <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
           </div>
-          <div className="reveal-falcon" style={{ top: `calc(76% - ${altitude * 0.58}%)` }}><Falcon/></div>
+          <div className="reveal-falcon" style={{ top: `calc(62% - ${altitude * 0.44}%)` }}><Falcon/></div>
           <div className="reveal-hud"><span>ALTITUDE</span><b>{total.toLocaleString()} FT</b></div>
           <div className="reveal-card">
             <div className="reveal-bubbles">◌ ◦</div>

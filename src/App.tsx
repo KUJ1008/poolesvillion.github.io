@@ -194,11 +194,20 @@ export default function App() {
     const choices = question.answers.flatMap(item => [item.answer, ...(item.aliases ?? [])].map(alias => ({ item, alias })));
     let match = choices.find(choice => normalize(choice.alias) === normalized);
     if (!match && normalized.length >= 4) {
-      const ranked = choices.map(choice => ({ ...choice, distance: editDistance(normalized, normalize(choice.alias)) })).sort((a, b) => a.distance - b.distance);
+      const byAnswer = new Map<string, { item: typeof choices[number]['item']; distance: number }>();
+      for (const choice of choices) {
+        const distance = editDistance(normalized, normalize(choice.alias));
+        const prior = byAnswer.get(choice.item.answer);
+        if (!prior || distance < prior.distance) byAnswer.set(choice.item.answer, { item: choice.item, distance });
+      }
+      const ranked = [...byAnswer.values()].sort((a, b) => a.distance - b.distance);
       const limit = normalized.length >= 12 ? 3 : normalized.length >= 7 ? 2 : 1;
-      if (ranked[0] && ranked[0].distance <= limit && (!ranked[1] || ranked[1].distance > ranked[0].distance)) {
-        setPendingCorrection(ranked[0].item.answer);
-        setNotice('DID YOU MEAN “' + ranked[0].item.answer.toUpperCase() + '”? PRESS ENTER TO ACCEPT OR KEEP TYPING.');
+      const best = ranked[0];
+      const second = ranked[1];
+      const unambiguous = !!best && (!second || second.distance > best.distance);
+      if (best && best.distance <= limit && unambiguous) {
+        setPendingCorrection(best.item.answer);
+        setNotice('DID YOU MEAN “' + best.item.answer.toUpperCase() + '”? PRESS ENTER TO ACCEPT OR KEEP TYPING.');
         return;
       }
     }

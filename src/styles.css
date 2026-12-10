@@ -90,3 +90,29 @@ footer{width:calc(100% - 48px);max-width:1500px;height:38px;margin:auto;border-t
 .reveal-footer .launch-button{height:55px;font-size:11px}
 .prompt-panel>p{color:#b2c3c8}.prompt-panel input{border-color:#6e9eae;background:#102236}.prompt-panel form button{border-color:#8fc6d8;background:#1d5770}
 @media(max-width:700px){.reveal-world{min-height:390px;height:55vh}.reveal-footer{grid-template-columns:1fr 1fr}.reveal-footer .launch-button{grid-column:1/-1}.reveal-card{top:58%;padding:19px 15px}.reveal-falcon{top:9%}}
+
+
+/* Flight-game polish: pixel sprites, a readable fuse, and animated result feedback. */
+.timer-track{height:8px;width:100%;margin:10px 0 0;background:#182b3a;border:1px solid #527184;overflow:hidden;box-shadow:inset 0 1px 3px #0008}
+.timer-track i{display:block;height:100%;background:linear-gradient(90deg,#8bd6d1,#e9c35b 72%,#ed765e);box-shadow:0 0 12px #b8d9c7;transition:width .2s linear}
+.pixel-balloon,.pixel-plane{position:absolute;display:block;image-rendering:pixelated;shape-rendering:crispEdges;filter:drop-shadow(3px 4px 0 #20344866)}
+.pixel-balloon{width:76px;height:108px;animation:balloonBob 5s steps(8,end) infinite}
+.pixel-balloon.balloon-one{top:45%;left:77%}
+.pixel-balloon.balloon-two{top:76%;left:26%;width:53px;height:75px;animation-delay:-2.2s}
+.pixel-plane{width:112px;height:48px;animation:planeCruise 22s linear infinite}
+.pixel-plane.plane-one{top:26%;left:68%}
+.pixel-plane.plane-two{top:68%;left:13%;width:76px;height:33px;transform:scaleX(-1);animation:planeCruiseReverse 29s linear infinite}
+.reveal-card{animation:resultCardIn .55s cubic-bezier(.16,1,.3,1) both}
+.reveal-tier{animation:resultTierIn .65s .12s cubic-bezier(.16,1,.3,1) both}
+.reveal-points{animation:scorePop .55s .24s cubic-bezier(.16,1,.3,1) both;text-shadow:0 0 18px #f4d77e55}
+.reveal-footer .launch-button{animation:buttonArrive .45s .28s ease-out both}
+.answer-notice{transition:color .18s ease,opacity .18s ease}
+@keyframes balloonBob{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@keyframes planeCruise{0%{translate:-120px 0}100%{translate:calc(100vw + 150px) 0}}
+@keyframes planeCruiseReverse{0%{translate:calc(100vw + 120px) 0}100%{translate:-150px 0}}
+@keyframes resultCardIn{from{opacity:0;transform:translate(-50%,-43%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes resultTierIn{from{opacity:0;letter-spacing:10px;transform:translateY(8px)}to{opacity:1;letter-spacing:4px;transform:translateY(0)}}
+@keyframes scorePop{0%{opacity:0;transform:scale(.55)}70%{opacity:1;transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes buttonArrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.pixel-balloon.balloon-one{left:75%;width:55px;height:78px}.pixel-balloon.balloon-two{left:18%;width:40px;height:57px}.pixel-plane.plane-one{width:78px;height:34px}.reveal-tier{letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){.pixel-balloon,.pixel-plane,.reveal-card,.reveal-tier,.reveal-points,.reveal-footer .launch-button{animation:none!important}}

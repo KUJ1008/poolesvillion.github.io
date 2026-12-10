@@ -5,7 +5,7 @@ import { bank, testRunTwo, type Question } from './questions';
 type Attempt = { value: string; accepted: string; points: number; tier: string; corrected: boolean; questionIndex: number };
 type Game = { date: string; run: 1 | 2; ids: string[]; index: number; attempts: Attempt[]; deadline: number; done: boolean; revealed?: boolean };
 type Screen = 'home' | 'play' | 'reveal' | 'results';
-const storageKey = 'poolesvillion.test.v5';
+const storageKey = 'poolesvillion.test.v6';
 const ROUND_SECONDS = 25;
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const hash = (s: string) => Array.from(s).reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
@@ -64,6 +64,26 @@ function Falcon({ className = '' }: { className?: string }) {
   </svg>;
 }
 
+function PixelBalloon({ className = '' }: { className?: string }) {
+  return <svg className={'pixel-balloon ' + className} viewBox="0 0 80 112" aria-hidden="true" shapeRendering="crispEdges">
+    <path d="M40 2 54 5 67 17 74 35 72 54 62 72 52 83 28 83 18 72 8 54 6 35 13 17 26 5Z" fill="#e8dfc6" stroke="#5b5362" strokeWidth="3"/>
+    <path d="M26 5 16 14 10 34 12 54 22 72 31 82 24 82 14 70 6 52 5 33 12 14Z" fill="#e8795e"/>
+    <path d="M38 3 34 18 34 69 40 84 46 69 46 18 42 3Z" fill="#e9584e" stroke="#a94342" strokeWidth="2"/>
+    <path d="M53 6 64 17 70 35 68 53 59 70 51 81 47 81 56 59 58 35 55 17Z" fill="#f3ead6" stroke="#aaa08f" strokeWidth="2"/>
+    <path d="M25 83H55L51 92H29Z" fill="#a74f3b"/><path d="M30 92H50V104H30Z" fill="#80583d" stroke="#493a32" strokeWidth="3"/>
+    <path d="M36 91V103M44 91V103M30 98H50" stroke="#b17a4e" strokeWidth="2"/>
+    <path d="M38 83 40 73 43 83 42 90 38 90Z" fill="#ffb33d"/>
+  </svg>;
+}
+
+function PixelPlane({ className = '' }: { className?: string }) {
+  return <svg className={'pixel-plane ' + className} viewBox="0 0 112 48" aria-hidden="true" shapeRendering="crispEdges">
+    <path d="M4 22H43L55 3H65L62 22H105V29H62L68 44H58L44 29H4Z" fill="#26394a" stroke="#172635" strokeWidth="3"/>
+    <path d="M43 23 56 8H61L56 23Z" fill="#b9d5df"/><path d="M70 24H97V27H70Z" fill="#f0bd58"/>
+    <path d="M12 22H35V25H12Z" fill="#7f9aaa"/>
+  </svg>;
+}
+
 export default function App() {
   const [date, setDate] = useState(today);
   const [selectedRun, setSelectedRun] = useState<1 | 2>(1);
@@ -71,6 +91,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('home');
   const [answer, setAnswer] = useState('');
   const [notice, setNotice] = useState('');
+  const [pendingCorrection, setPendingCorrection] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now());
   const [copied, setCopied] = useState(false);
   const questions = useMemo(() => { const source = selectedRun === 1 ? bank : testRunTwo; return game && game.run === selectedRun ? game.ids.map(id => source.find(q => q.id === id)).filter((q): q is Question => !!q) : dailyQuestions(date, selectedRun); }, [game, date, selectedRun]);
@@ -81,6 +102,7 @@ export default function App() {
   const currentAccepted = currentAttempts.filter(item => item.points > 0);
   const altitude = Math.min(96, Math.round(total / 5));
   const answeredIds = new Set(currentAccepted.map(item => item.accepted));
+  const timePercent = Math.max(0, Math.min(100, (seconds / ROUND_SECONDS) * 100));
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -103,6 +125,7 @@ export default function App() {
     const timedOut = { ...game, revealed: true };
     save(timedOut);
     setNotice('TIME EXPIRED — NO ANSWER SUBMITTED');
+    setPendingCorrection(null);
     setScreen('reveal');
   };
 
@@ -119,6 +142,7 @@ export default function App() {
     save(next);
     setAnswer('');
     setNotice('');
+    setPendingCorrection(null);
     setScreen('play');
   };
 
@@ -139,36 +163,41 @@ export default function App() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!game || !question || !answer.trim() || game.done || Date.now() >= game.deadline) return;
+    if (pendingCorrection) {
+      setAnswer(pendingCorrection);
+      setNotice('CORRECTED TO ' + pendingCorrection.toUpperCase() + ' — PRESS ENTER TO SUBMIT');
+      setPendingCorrection(null);
+      return;
+    }
     const raw = answer.trim();
     const normalized = normalize(raw);
     const choices = question.answers.flatMap(item => [item.answer, ...(item.aliases ?? [])].map(alias => ({ item, alias })));
     let match = choices.find(choice => normalize(choice.alias) === normalized);
-    let corrected = false;
     if (!match && normalized.length >= 4) {
       const ranked = choices.map(choice => ({ ...choice, distance: editDistance(normalized, normalize(choice.alias)) })).sort((a, b) => a.distance - b.distance);
       const limit = normalized.length >= 9 ? 2 : 1;
       if (ranked[0] && ranked[0].distance <= limit && (!ranked[1] || ranked[1].distance > ranked[0].distance)) {
-        match = ranked[0];
-        corrected = true;
+        setPendingCorrection(ranked[0].item.answer);
+        setNotice('DID YOU MEAN “' + ranked[0].item.answer.toUpperCase() + '”? PRESS ENTER TO ACCEPT OR KEEP TYPING.');
+        return;
       }
     }
     if (!match) {
-      save({ ...game, revealed: true });
-      setNotice('NOT FOUND — ANSWER NOT IN THE DATABASE');
-      setScreen('reveal');
+      setNotice('NOT FOUND — 0 POINTS. TRY ANOTHER ANSWER.');
+      setAnswer('');
       return;
     }
     const canonical = match.item.answer;
     if (answeredIds.has(canonical)) {
-      save({ ...game, revealed: true });
-      setNotice('ALREADY FOUND — DUPLICATE ANSWER');
-      setScreen('reveal');
+      setNotice('ALREADY FOUND — 0 POINTS. TRY A DIFFERENT ANSWER.');
+      setAnswer('');
       return;
     }
-    const nextAttempt: Attempt = { value: raw, accepted: canonical, points: match.item.points, tier: match.item.tier, corrected, questionIndex: game.index };
+    const nextAttempt: Attempt = { value: raw, accepted: canonical, points: match.item.points, tier: match.item.tier, corrected: false, questionIndex: game.index };
     save({ ...game, attempts: [...game.attempts, nextAttempt], revealed: true });
     setAnswer('');
-    setNotice(corrected ? 'AUTO-CORRECTED: ' + canonical.toUpperCase() : 'ANSWER LOCKED: ' + canonical.toUpperCase());
+    setPendingCorrection(null);
+    setNotice('ANSWER LOCKED: ' + canonical.toUpperCase());
     setScreen('reveal');
   };
 
@@ -192,18 +221,19 @@ export default function App() {
         <div className="landing-copy"><div className="eyebrow">THE POOLesVILLE DAILY CHALLENGE</div><h1>POOLES<br/><span>VILLION.</span></h1><p className="tagline">Think rare. Fly higher.</p><p className="intro">Seven open-ended prompts. Twenty-five seconds per prompt.<br/>Submit one answer per prompt. Rare answers score more.</p>
           <div className="run-switch"><span>TEST FLIGHT</span><button className={selectedRun === 1 ? 'selected' : ''} onClick={() => { setSelectedRun(1); setGame(readGame(date, 1)); setScreen('home'); }}>RUN 1</button><button className={selectedRun === 2 ? 'selected' : ''} onClick={() => { setSelectedRun(2); setGame(readGame(date, 2)); setScreen('home'); }}>RUN 2</button></div><div className="mission-stats"><div><b>07</b><small>PROMPTS</small></div><i/><div><b>25<span>s</span></b><small>PER PROMPT</small></div><i/><div><b>01</b><small>ANSWER / PROMPT</small></div></div>
           <button className="launch-button" onClick={start}><span>▲</span> {readGame(date, selectedRun) ? readGame(date, selectedRun)!.done ? 'VIEW FLIGHT LOG' : 'RESUME FLIGHT' : 'BEGIN FLIGHT'} <span>▲</span></button>
-          <div className="rarity-guide"><span>THE RARER THE ANSWER, THE HIGHER YOU FLY</span><div><b>PLANKTON <i>+10</i></b><b>SCHOOLER <i>+30</i></b><b>RARE <i>+60</i></b><b>DEEP CUT <i>+85</i></b><b>ONE IN A POOLESVILLION <i>+100</i></b></div></div><div className="howto"><span>▼</span> HOW TO PLAY <p>Seven prompts. 25 seconds to submit one answer per prompt. Your answer is revealed with its rarity and score, then you choose when to continue.</p></div>
+          <div className="rarity-guide"><span>THE RARER THE ANSWER, THE HIGHER YOU FLY</span><div><b>FIRST FLIGHT <i>+10</i></b><b>WINGED <i>+30</i></b><b>HIGH SOARER <i>+60</i></b><b>STRATOSPHERE <i>+85</i></b><b>ONE IN A POOLESVILLION <i>+100</i></b></div></div><div className="howto"><span>▼</span> HOW TO PLAY <p>Seven prompts. 25 seconds to submit one answer per prompt. Your answer is revealed with its rarity and score, then you choose when to continue.</p></div>
         </div><div className="bottom-coordinate">ONE DAILY FLIGHT <span>·</span> NEW CHALLENGE AT MIDNIGHT ET</div>
       </section>}
 
       {screen === 'play' && game && question && <section className="game-screen">
         <div className="game-hud"><div><small>FLIGHT SCORE</small><b>{String(total).padStart(4, '0')}</b></div><div className="question-progress">{Array.from({length: 7}, (_, i) => <i key={i} className={i < game.index ? 'done' : i === game.index ? 'current' : ''}/>)}</div><div className="timer-readout"><small>PROMPT {game.index + 1}/7 · TIME LEFT</small><b className={seconds <= 7 ? 'urgent' : ''}>00:{String(seconds).padStart(2, '0')}</b></div></div>
+        <div className="timer-track" aria-label={seconds + ' seconds remaining'}><i style={{ width: timePercent + '%' }}/></div>
         <div className="flight-world">
           <div className="world-scroll" style={{ transform: 'translateY(' + Math.round(altitude * 1.5) + 'px)' }}>
             <div className="world-sun"/>
             <div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
-            <div className="sky-plane plane-one"/><div className="sky-plane plane-two"/>
-            <div className="hot-air-balloon balloon-one"/><div className="hot-air-balloon balloon-two"/>
+            <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/>
+            <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/>
             <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
           </div>
           <div className="altitude-scale"><span>HIGH ALTITUDE</span><span>80,000 FT</span><span>60,000 FT</span><span>40,000 FT</span><span>20,000 FT</span><span>TAKEOFF</span></div>
@@ -213,10 +243,10 @@ export default function App() {
         <div className="prompt-panel">
           <div className="prompt-kicker">PROMPT {game.index + 1} OF 7 <span>·</span> {question.category}</div>
           <h2>{question.prompt}</h2>
-          <p>One answer. One chance. Submit before the 25-second timer expires.</p>
-          <form onSubmit={submit}><input autoFocus value={answer} onChange={event => setAnswer(event.target.value)} placeholder="ENTER AN ANSWER..." aria-label="Your answer" autoComplete="off"/><button type="submit" disabled={!answer.trim()} aria-label="Submit answer"><ArrowRight size={20}/></button></form>
-          <div className={'answer-notice ' + (notice.startsWith('NOT FOUND') ? 'not-found' : notice.startsWith('ALREADY') ? 'duplicate' : 'found')}>{notice || 'UNLIMITED GUESSES · ONE SCORE PER UNIQUE ANSWER'}</div>
-          <div className="accepted-strip"><span>YOUR ANSWER</span><div>{currentAccepted.length ? currentAccepted.map(item => <b key={item.accepted}>{item.accepted} <i>+{item.points}</i></b>) : <small>ONE SUBMISSION ONLY</small>}</div></div>
+          <p>Keep trying until an answer is accepted or the 25-second timer expires.</p>
+          <form onSubmit={submit}><input autoFocus value={answer} onChange={event => { setAnswer(event.target.value); setPendingCorrection(null); }} placeholder="ENTER AN ANSWER..." aria-label="Your answer" autoComplete="off"/><button type="submit" disabled={!answer.trim()} aria-label={pendingCorrection ? "Accept correction" : "Submit answer"}><ArrowRight size={20}/></button></form>
+          <div className={'answer-notice ' + (notice.startsWith('NOT FOUND') ? 'not-found' : notice.startsWith('ALREADY') ? 'duplicate' : 'found')}>{notice || 'UNLIMITED ATTEMPTS · ONE POINT-SCORING ANSWER'}</div>
+          <div className="accepted-strip"><span>YOUR ANSWER</span><div>{currentAccepted.length ? currentAccepted.map(item => <b key={item.accepted}>{item.accepted} <i>+{item.points}</i></b>) : <small>NO ANSWER SCORED YET</small>}</div></div>
         </div>
       </section>}
 
@@ -236,7 +266,7 @@ export default function App() {
             <div className="reveal-tier">{currentAccepted[0]?.tier ?? (notice.startsWith('NOT FOUND') ? 'NOT FOUND' : notice.startsWith('ALREADY') ? 'ALREADY FOUND' : 'TIME EXPIRED')}</div>
             <h2>{currentAccepted[0]?.accepted ?? (notice.startsWith('NOT FOUND') ? 'ANSWER NOT RECOGNIZED' : notice.startsWith('ALREADY') ? 'DUPLICATE ANSWER' : 'NO ANSWER')}</h2>
             <div className="reveal-points">{currentAccepted[0] ? '+' + currentAccepted[0].points + ' PTS' : '0 PTS'} <span>·</span> {currentAccepted[0] ? 'CLIMB ' + currentAccepted[0].points + ' FT' : 'NO ALTITUDE GAIN'}</div>
-            <p>{currentAccepted[0] ? 'Your answer has been recorded.' : notice.startsWith('NOT FOUND') ? 'That answer was not in the accepted answer bank.' : notice.startsWith('ALREADY') ? 'That answer was already used in this flight.' : 'The window closed before an answer was submitted.'}</p>
+            <p>{currentAccepted[0] ? 'Your answer has been recorded. The falcon climbs!' : notice.startsWith('NOT FOUND') ? 'No match found. Try another answer while the timer is running.' : notice.startsWith('ALREADY') ? 'You already found that answer. Try a different one.' : 'The window closed before an answer was submitted.'}</p>
           </div>
         </div>
         <div className="reveal-footer"><div><small>TOTAL FLIGHT SCORE</small><b>{total} <span>PTS</span></b></div><div><small>PROMPT</small><b>{game.index + 1} / 7</b></div><button className="launch-button" onClick={nextQuestion}>{game.index === 6 ? 'VIEW FLIGHT RESULTS' : 'NEXT PROMPT'} <span>▲</span></button></div>

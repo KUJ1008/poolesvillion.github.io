@@ -130,7 +130,6 @@ export const bank: Question[] = [
 
 
 const runOneDeepCuts: Record<string, string[]> = {
-  'maryland-towns': ['Havre de Grace','Berlin','Chestertown','Ocean City','Bel Air','La Plata','Mount Airy','Sykesville','Taneytown','Boonsboro'],
   'national-parks': ['Voyageurs','Theodore Roosevelt','Black Canyon of the Gunnison','Dry Tortugas','Lassen Volcanic','North Cascades','Capitol Reef','Great Sand Dunes','Petrified Forest','Wrangell–St. Elias'],
   'african-countries': ['Djibouti','Eritrea','Guinea-Bissau','Equatorial Guinea','Burundi','Malawi','Togo','Benin','Gabon','Mauritania'],
   'maryland-rivers': ['Severn','Patapsco','Elk','Gunpowder Falls','Little Patuxent','Big Annemessex','Wye','Miles','Tred Avon','Manokin'],

@@ -134,6 +134,25 @@ export const bank: Question[] = [
   }
 ];
 
+
+const runOneDeepCuts: Record<string, string[]> = {
+  'maryland-towns': ['Havre de Grace','Berlin','Chestertown','Ocean City','Bel Air','La Plata','Mount Airy','Sykesville','Taneytown','Boonsboro'],
+  'national-parks': ['Voyageurs','Theodore Roosevelt','Black Canyon of the Gunnison','Dry Tortugas','Lassen Volcanic','North Cascades','Capitol Reef','Great Sand Dunes','Petrified Forest','Wrangell–St. Elias'],
+  'african-countries': ['Djibouti','Eritrea','Guinea-Bissau','Equatorial Guinea','Burundi','Malawi','Togo','Benin','Gabon','Mauritania'],
+  'maryland-rivers': ['Severn','Patapsco','Elk','Gunpowder Falls','Little Patuxent','Big Annemessex','Wye','Miles','Tred Avon','Manokin'],
+  'maryland-colleges': ['Goucher College','St. John’s College','Washington Adventist University','Capitol Technology University','Stevenson University','Morgan State University','Notre Dame of Maryland University','Mount St. Mary’s University','Loyola University Maryland','University of Baltimore'],
+  'bird-species': ['Eastern meadowlark','Least bittern','American kestrel','Yellow-billed cuckoo','Black skimmer','Purple martin','Virginia rail','Wood thrush','American oystercatcher','Saltmarsh sparrow'],
+  'phs-activities': ['Mock trial','Math team','Quiz bowl','Key Club','Green Team','Environmental club','Orchestra','Chorus','Photography club','Cybersecurity club']
+};
+for (const question of bank) {
+  const extras = runOneDeepCuts[question.id] ?? [];
+  for (const answer of extras) question.answers.push({ answer, points: 85, tier: 'DEEP CUT' });
+  question.answers = question.answers.map(item => ({
+    ...item,
+    tier: item.points === 10 ? 'PLANKTON' : item.points === 30 ? 'SCHOOLER' : item.points === 60 ? 'RARE' : item.points === 85 ? 'DEEP CUT' : 'ONE IN A POOLESVILLION'
+  }));
+}
+
 const makeTestQuestion = (id: string, category: string, prompt: string, familiar: string[], deepCuts: string[], gem: string): Question => ({
   id, category, prompt, examples: familiar.slice(0, 3).join(', '),
   answers: [

@@ -258,15 +258,9 @@ export default function App() {
         <div className="game-hud"><div><small>FLIGHT SCORE</small><b>{String(total).padStart(4, '0')}</b></div><div className="question-progress">{Array.from({length: 7}, (_, i) => <i key={i} className={i < game.index ? 'done' : i === game.index ? 'current' : ''}/>)}</div><div className="timer-readout"><small>PROMPT {game.index + 1}/7 · TIME LEFT</small><b className={seconds <= 7 ? 'urgent' : ''}>00:{String(seconds).padStart(2, '0')}</b></div></div>
         <div className="timer-track" aria-label={seconds + ' seconds remaining'}><i style={{ width: timePercent + '%' }}/></div>
         <div className="flight-world">
-          <div className="world-scroll" style={{ top: (-400 + altitude * 4) + '%' }}>
-            <div className="altitude-layer forest-layer"/><div className="altitude-layer cloud-layer"/><div className="altitude-layer balloon-layer"/><div className="altitude-layer aircraft-layer"/><div className="altitude-layer stratosphere-layer"/><div className="altitude-layer everest-layer"/><div className="world-sun"/>
-            <div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
-            <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/>
-            <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/>
-            <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
-          </div>
+          <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}><img className="world-panorama" src="/poolesvillion.github.io/flight-world.webp" alt="" /></div>
           <div className="altitude-scale"><span>7,000 FT · SUMMIT</span><span>5,000 FT</span><span>3,000 FT</span><span>1,000 FT</span><span>TAKEOFF · 0 FT</span></div>
-          <div className="falcon-marker" style={{ top: `calc(62% - ${altitude * 0.44}%)` }}><Falcon/></div>
+          <div className="falcon-marker" style={{ top: `calc(49% + ${altitude * 0.12}%)` }}><Falcon/></div>
           <div className="flight-caption"><b>ALTITUDE GAIN</b><span>{altitudeFeet.toLocaleString()} FT</span></div>
         </div>
         <div className="prompt-panel">
@@ -282,13 +276,7 @@ export default function App() {
 
       {screen === 'reveal' && game && question && <section className="reveal-screen">
         <div className="reveal-world">
-          <div className="world-scroll" style={{ top: (-400 + altitude * 4) + '%' }}>
-            <div className="altitude-layer forest-layer"/><div className="altitude-layer cloud-layer"/><div className="altitude-layer balloon-layer"/><div className="altitude-layer aircraft-layer"/><div className="altitude-layer stratosphere-layer"/><div className="altitude-layer everest-layer"/>
-            <div className="world-sun"/><div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
-            <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/>
-            <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/>
-            <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
-          </div>
+          <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}><img className="world-panorama" src="/poolesvillion.github.io/flight-world.webp" alt="" /></div>
           <div className="reveal-falcon" style={{ top: `calc(62% - ${altitude * 0.44}%)` }}><Falcon/></div>
           <div className="reveal-hud"><span>ALTITUDE</span><b>{altitudeFeet.toLocaleString()} FT</b></div>
           <div className="reveal-card">

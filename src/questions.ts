@@ -13,7 +13,7 @@ export const bank: Question[] = [
       answer,
       aliases: answer === 'Chevy Chase Town' ? ['Town of Chevy Chase'] : answer === 'Chevy Chase Village Section 3' ? ['Chevy Chase Section 3'] : answer === 'Chevy Chase Village Section 5' ? ['Chevy Chase Section 5'] : answer === "Martin's Additions" ? ['Martins Additions'] : [],
       points: index === 0 || index === 1 ? 10 : index === 2 || index === 3 ? 30 : index === 4 || index === 5 ? 60 : answer === 'Westernport' ? 100 : 85,
-      tier: index === 0 || index === 1 ? 'PLANKTON' : index === 2 || index === 3 ? 'SCHOOLER' : index === 4 || index === 5 ? 'RARE' : answer === 'Westernport' ? 'ONE IN A POOLESVILLION' : 'DEEP CUT'
+      tier: index === 0 || index === 1 ? 'FIRST FLIGHT' : index === 2 || index === 3 ? 'WINGED' : index === 4 || index === 5 ? 'HIGH SOARER' : answer === 'Westernport' ? 'ONE IN A POOLESVILLION' : 'STRATOSPHERE'
     }))
   },
   {
@@ -22,16 +22,16 @@ export const bank: Question[] = [
     prompt: 'Name a U.S. national park.',
     examples: 'Yellowstone, Acadia, Congaree, or Great Basin',
     answers: [
-      { answer: 'Yellowstone', points: 10, tier: 'COMMON' },
-      { answer: 'Yosemite', points: 10, tier: 'COMMON' },
-      { answer: 'Grand Canyon', points: 10, tier: 'COMMON' },
-      { answer: 'Zion', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Acadia', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Everglades', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Pinnacles', points: 60, tier: 'RARE' },
-      { answer: 'Congaree', points: 60, tier: 'RARE' },
-      { answer: 'Great Basin', points: 85, tier: 'ULTRA RARE' },
-      { answer: 'Guadalupe Mountains', points: 85, tier: 'ULTRA RARE' },
+      { answer: 'Yellowstone', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Yosemite', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Grand Canyon', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Zion', points: 30, tier: 'WINGED' },
+      { answer: 'Acadia', points: 30, tier: 'WINGED' },
+      { answer: 'Everglades', points: 30, tier: 'WINGED' },
+      { answer: 'Pinnacles', points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Congaree', points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Great Basin', points: 85, tier: 'STRATOSPHERE' },
+      { answer: 'Guadalupe Mountains', points: 85, tier: 'STRATOSPHERE' },
       { answer: 'Isle Royale', points: 100, tier: 'ONE IN A POOLESVILLION' }
     ]
   },
@@ -41,16 +41,16 @@ export const bank: Question[] = [
     prompt: 'Name a country in Africa.',
     examples: 'Nigeria, Kenya, Lesotho, or São Tomé and Príncipe',
     answers: [
-      { answer: 'Nigeria', points: 10, tier: 'COMMON' },
-      { answer: 'Egypt', points: 10, tier: 'COMMON' },
-      { answer: 'South Africa', points: 10, tier: 'COMMON' },
-      { answer: 'Kenya', points: 10, tier: 'COMMON' },
-      { answer: 'Morocco', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Ghana', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Botswana', points: 60, tier: 'RARE' },
-      { answer: 'Lesotho', points: 60, tier: 'RARE' },
-      { answer: 'Eswatini', aliases: ['Swaziland'], points: 85, tier: 'ULTRA RARE' },
-      { answer: 'Comoros', points: 85, tier: 'ULTRA RARE' },
+      { answer: 'Nigeria', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Egypt', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'South Africa', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Kenya', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Morocco', points: 30, tier: 'WINGED' },
+      { answer: 'Ghana', points: 30, tier: 'WINGED' },
+      { answer: 'Botswana', points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Lesotho', points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Eswatini', aliases: ['Swaziland'], points: 85, tier: 'STRATOSPHERE' },
+      { answer: 'Comoros', points: 85, tier: 'STRATOSPHERE' },
       { answer: 'São Tomé and Príncipe', aliases: ['Sao Tome and Principe'], points: 100, tier: 'ONE IN A POOLESVILLION' }
     ]
   },
@@ -60,15 +60,15 @@ export const bank: Question[] = [
     prompt: 'Name a river in Maryland.',
     examples: 'Potomac, Patuxent, Youghiogheny, or Wicomico',
     answers: [
-      { answer: 'Potomac', aliases: ['Potomac River'], points: 10, tier: 'COMMON' },
-      { answer: 'Patuxent', aliases: ['Patuxent River'], points: 30, tier: 'UNCOMMON' },
-      { answer: 'Susquehanna', aliases: ['Susquehanna River'], points: 30, tier: 'UNCOMMON' },
-      { answer: 'Choptank', aliases: ['Choptank River'], points: 30, tier: 'UNCOMMON' },
-      { answer: 'Monocacy', aliases: ['Monocacy River'], points: 60, tier: 'RARE' },
-      { answer: 'Gunpowder', aliases: ['Gunpowder River'], points: 60, tier: 'RARE' },
-      { answer: 'Youghiogheny', aliases: ['Youghiogheny River'], points: 85, tier: 'ULTRA RARE' },
-      { answer: 'Wicomico', aliases: ['Wicomico River'], points: 85, tier: 'ULTRA RARE' },
-      { answer: 'Pocomoke', aliases: ['Pocomoke River'], points: 85, tier: 'ULTRA RARE' },
+      { answer: 'Potomac', aliases: ['Potomac River'], points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Patuxent', aliases: ['Patuxent River'], points: 30, tier: 'WINGED' },
+      { answer: 'Susquehanna', aliases: ['Susquehanna River'], points: 30, tier: 'WINGED' },
+      { answer: 'Choptank', aliases: ['Choptank River'], points: 30, tier: 'WINGED' },
+      { answer: 'Monocacy', aliases: ['Monocacy River'], points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Gunpowder', aliases: ['Gunpowder River'], points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Youghiogheny', aliases: ['Youghiogheny River'], points: 85, tier: 'STRATOSPHERE' },
+      { answer: 'Wicomico', aliases: ['Wicomico River'], points: 85, tier: 'STRATOSPHERE' },
+      { answer: 'Pocomoke', aliases: ['Pocomoke River'], points: 85, tier: 'STRATOSPHERE' },
       { answer: 'Nanticoke', aliases: ['Nanticoke River'], points: 100, tier: 'ONE IN A POOLESVILLION' }
     ]
   },
@@ -78,15 +78,15 @@ export const bank: Question[] = [
     prompt: 'Name a college or university in Maryland.',
     examples: 'UMD, Johns Hopkins, St. Mary’s College, or Hood College',
     answers: [
-      { answer: 'University of Maryland', aliases: ['UMD', 'University of Maryland College Park'], points: 10, tier: 'COMMON' },
-      { answer: 'Johns Hopkins', aliases: ['Johns Hopkins University', 'JHU'], points: 10, tier: 'COMMON' },
-      { answer: 'Towson', aliases: ['Towson University'], points: 30, tier: 'UNCOMMON' },
-      { answer: 'UMBC', aliases: ['University of Maryland Baltimore County'], points: 30, tier: 'UNCOMMON' },
-      { answer: 'Salisbury University', aliases: ['Salisbury'], points: 30, tier: 'UNCOMMON' },
-      { answer: 'St. Mary’s College of Maryland', aliases: ['St Marys College of Maryland', 'St Marys College'], points: 60, tier: 'RARE' },
-      { answer: 'Hood College', aliases: ['Hood'], points: 60, tier: 'RARE' },
-      { answer: 'Washington College', points: 85, tier: 'ULTRA RARE' },
-      { answer: 'McDaniel College', aliases: ['McDaniel'], points: 85, tier: 'ULTRA RARE' },
+      { answer: 'University of Maryland', aliases: ['UMD', 'University of Maryland College Park'], points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Johns Hopkins', aliases: ['Johns Hopkins University', 'JHU'], points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Towson', aliases: ['Towson University'], points: 30, tier: 'WINGED' },
+      { answer: 'UMBC', aliases: ['University of Maryland Baltimore County'], points: 30, tier: 'WINGED' },
+      { answer: 'Salisbury University', aliases: ['Salisbury'], points: 30, tier: 'WINGED' },
+      { answer: 'St. Mary’s College of Maryland', aliases: ['St Marys College of Maryland', 'St Marys College'], points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Hood College', aliases: ['Hood'], points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Washington College', points: 85, tier: 'STRATOSPHERE' },
+      { answer: 'McDaniel College', aliases: ['McDaniel'], points: 85, tier: 'STRATOSPHERE' },
       { answer: 'Bowie State University', aliases: ['Bowie State'], points: 100, tier: 'ONE IN A POOLESVILLION' }
     ]
   },
@@ -96,15 +96,15 @@ export const bank: Question[] = [
     prompt: 'Name a bird species found in Maryland.',
     examples: 'American robin, osprey, bobolink, or prothonotary warbler',
     answers: [
-      { answer: 'American robin', aliases: ['Robin'], points: 10, tier: 'COMMON' },
-      { answer: 'Bald eagle', points: 10, tier: 'COMMON' },
-      { answer: 'Blue jay', points: 10, tier: 'COMMON' },
-      { answer: 'Osprey', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Great blue heron', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Northern cardinal', aliases: ['Cardinal'], points: 60, tier: 'RARE' },
-      { answer: 'Bobolink', points: 60, tier: 'RARE' },
-      { answer: 'Prothonotary warbler', points: 85, tier: 'ULTRA RARE' },
-      { answer: 'Cerulean warbler', points: 85, tier: 'ULTRA RARE' },
+      { answer: 'American robin', aliases: ['Robin'], points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Bald eagle', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Blue jay', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Osprey', points: 30, tier: 'WINGED' },
+      { answer: 'Great blue heron', points: 30, tier: 'WINGED' },
+      { answer: 'Northern cardinal', aliases: ['Cardinal'], points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Bobolink', points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Prothonotary warbler', points: 85, tier: 'STRATOSPHERE' },
+      { answer: 'Cerulean warbler', points: 85, tier: 'STRATOSPHERE' },
       { answer: 'Red knot', points: 100, tier: 'ONE IN A POOLESVILLION' }
     ]
   },
@@ -114,15 +114,15 @@ export const bank: Question[] = [
     prompt: 'Name a type of extracurricular activity a student can take part in at a high school.',
     examples: 'Robotics, Science Olympiad, debate, or yearbook',
     answers: [
-      { answer: 'Student government', aliases: ['SGA', 'student council'], points: 10, tier: 'COMMON' },
-      { answer: 'Basketball', points: 10, tier: 'COMMON' },
-      { answer: 'Drama', aliases: ['theater', 'theatre'], points: 10, tier: 'COMMON' },
-      { answer: 'Debate', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Robotics', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Science Olympiad', points: 60, tier: 'RARE' },
-      { answer: 'Model United Nations', aliases: ['MUN'], points: 60, tier: 'RARE' },
-      { answer: 'Academic team', points: 60, tier: 'RARE' },
-      { answer: 'Envirothon', points: 85, tier: 'ULTRA RARE' },
+      { answer: 'Student government', aliases: ['SGA', 'student council'], points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Basketball', points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Drama', aliases: ['theater', 'theatre'], points: 10, tier: 'FIRST FLIGHT' },
+      { answer: 'Debate', points: 30, tier: 'WINGED' },
+      { answer: 'Robotics', points: 30, tier: 'WINGED' },
+      { answer: 'Science Olympiad', points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Model United Nations', aliases: ['MUN'], points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Academic team', points: 60, tier: 'HIGH SOARER' },
+      { answer: 'Envirothon', points: 85, tier: 'STRATOSPHERE' },
       { answer: 'Science Bowl', points: 100, tier: 'ONE IN A POOLESVILLION' }
     ]
   }
@@ -130,28 +130,28 @@ export const bank: Question[] = [
 
 
 const runOneDeepCuts: Record<string, string[]> = {
-  'national-parks': ['Voyageurs','Theodore Roosevelt','Black Canyon of the Gunnison','Dry Tortugas','Lassen Volcanic','North Cascades','Capitol Reef','Great Sand Dunes','Petrified Forest','Wrangell–St. Elias'],
-  'african-countries': ['Djibouti','Eritrea','Guinea-Bissau','Equatorial Guinea','Burundi','Malawi','Togo','Benin','Gabon','Mauritania'],
-  'maryland-rivers': ['Severn','Patapsco','Elk','Gunpowder Falls','Little Patuxent','Big Annemessex','Wye','Miles','Tred Avon','Manokin'],
-  'maryland-colleges': ['Goucher College','St. John’s College','Washington Adventist University','Capitol Technology University','Stevenson University','Morgan State University','Notre Dame of Maryland University','Mount St. Mary’s University','Loyola University Maryland','University of Baltimore'],
-  'bird-species': ['Eastern meadowlark','Least bittern','American kestrel','Yellow-billed cuckoo','Black skimmer','Purple martin','Virginia rail','Wood thrush','American oystercatcher','Saltmarsh sparrow'],
-  'phs-activities': ['Mock trial','Math team','Quiz bowl','Key Club','Green Team','Environmental club','Orchestra','Chorus','Photography club','Cybersecurity club']
+  'national-parks': ['Voyageurs','Theodore Roosevelt','Black Canyon of the Gunnison','Dry Tortugas','Lassen Volcanic','North Cascades','Capitol Reef','Great Sand Dunes','Petrified Forest','Wrangell–St. Elias','Guadalupe Mountains','Channel Islands','Biscayne','Cuyahoga Valley','Hot Springs','Indiana Dunes','Mammoth Cave','Wind Cave','Great Smoky Mountains','Saguaro','White Sands','Gateway Arch'],
+  'african-countries': ['Djibouti','Eritrea','Guinea-Bissau','Equatorial Guinea','Burundi','Malawi','Togo','Benin','Gabon','Mauritania','Niger','Chad','Central African Republic','Republic of the Congo','Democratic Republic of the Congo','Seychelles','Mauritius','The Gambia','Liberia','Sierra Leone'],
+  'maryland-rivers': ['Severn','Patapsco','Elk','Gunpowder Falls','Little Patuxent','Big Annemessex','Wye','Miles','Tred Avon','Manokin','Chester','Eastern Bay','West River','South River','Sassafras','Bohemia','Bush','Deer Creek','Antietam','Catoctin','Savage','North Branch Potomac'],
+  'maryland-colleges': ['Goucher College','St. John’s College','Washington Adventist University','Capitol Technology University','Stevenson University','Morgan State University','Notre Dame of Maryland University','Mount St. Mary’s University','Loyola University Maryland','University of Baltimore','Bowie State University','Frostburg State University','Coppin State University','University of Maryland Eastern Shore','University of Maryland Global Campus','SANS Technology Institute','Washington College','McDaniel College','Hood College','Ner Israel Rabbinical College'],
+  'bird-species': ['Eastern meadowlark','Least bittern','American kestrel','Yellow-billed cuckoo','Black skimmer','Purple martin','Virginia rail','Wood thrush','American oystercatcher','Saltmarsh sparrow','Clapper rail','Seaside sparrow','Northern bobwhite','Brown thrasher','Eastern towhee','Red-headed woodpecker','Pileated woodpecker','Black-crowned night heron','Green heron','Least tern','Common yellowthroat','Blue grosbeak'],
+  'phs-activities': ['Mock trial','Math team','Quiz bowl','Key Club','Green Team','Environmental club','Orchestra','Chorus','Photography club','Cybersecurity club','Science fair','MathCounts','Model Congress','Future Business Leaders of America','National Honor Society','Tri-M Music Honor Society','Literary magazine','Student newspaper','Peer tutoring','Chess club','Coding club','Esports club']
 };
 for (const question of bank) {
   const extras = runOneDeepCuts[question.id] ?? [];
-  for (const answer of extras) question.answers.push({ answer, points: 85, tier: 'DEEP CUT' });
+  for (const answer of extras) question.answers.push({ answer, points: 85, tier: 'STRATOSPHERE' });
   question.answers = question.answers.map((item, index) => {
     if (item.points === 100) return { ...item, tier: 'ONE IN A POOLESVILLION' };
-    if (index < 6) return { ...item, tier: item.points === 10 ? 'PLANKTON' : item.points === 30 ? 'SCHOOLER' : 'RARE' };
-    return { ...item, points: 85, tier: 'DEEP CUT' };
+    if (index < 6) return { ...item, tier: item.points === 10 ? 'FIRST FLIGHT' : item.points === 30 ? 'WINGED' : 'HIGH SOARER' };
+    return { ...item, points: 85, tier: 'STRATOSPHERE' };
   });
 }
 
 const makeTestQuestion = (id: string, category: string, prompt: string, familiar: string[], deepCuts: string[], gem: string): Question => ({
   id, category, prompt, examples: familiar.slice(0, 3).join(', '),
   answers: [
-    ...familiar.map((answer, i) => ({ answer, points: [10, 10, 30, 30, 60, 60][i], tier: ['PLANKTON', 'PLANKTON', 'SCHOOLER', 'SCHOOLER', 'RARE', 'RARE'][i] })),
-    ...deepCuts.slice(0, 13).map(answer => ({ answer, points: 85, tier: 'DEEP CUT' })),
+    ...familiar.map((answer, i) => ({ answer, points: [10, 10, 30, 30, 60, 60][i], tier: ['FIRST FLIGHT', 'FIRST FLIGHT', 'WINGED', 'WINGED', 'HIGH SOARER', 'HIGH SOARER'][i] })),
+    ...deepCuts.map(answer => ({ answer, points: 85, tier: 'STRATOSPHERE' })),
     { answer: gem, points: 100, tier: 'ONE IN A POOLESVILLION' }
   ]
 });
@@ -159,15 +159,15 @@ const makeTestQuestion = (id: string, category: string, prompt: string, familiar
 export const testRunTwo: Question[] = [
   makeTestQuestion('run2-us-museums','CULTURE · MUSEUMS','Name a museum in the United States.',
     ['The Metropolitan Museum of Art','Smithsonian National Air and Space Museum','American Museum of Natural History','National Gallery of Art','Getty Center','Field Museum'],
-    ['The Frick Collection','Hirshhorn Museum','National Museum of the American Indian','Isabella Stewart Gardner Museum','The Barnes Foundation','The Menil Collection','Cleveland Museum of Art','Nelson-Atkins Museum of Art','Crystal Bridges Museum of American Art','The Morgan Library & Museum','Museum of the Moving Image','National Museum of Mexican Art','Heard Museum','Mütter Museum','Museum of Jurassic Technology','Bata Shoe Museum'],
+    ['The Frick Collection','Hirshhorn Museum','National Museum of the American Indian','Isabella Stewart Gardner Museum','The Barnes Foundation','The Menil Collection','Cleveland Museum of Art','Nelson-Atkins Museum of Art','Crystal Bridges Museum of American Art','The Morgan Library & Museum','Museum of the Moving Image','National Museum of Mexican Art','Heard Museum','Mütter Museum','Museum of Jurassic Technology','Bata Shoe Museum','National Museum of African American History and Culture','Tenement Museum','Museum of Fine Arts Boston','Detroit Institute of Arts','Asian Art Museum','National Baseball Hall of Fame','National Museum of the Pacific War','Computer History Museum'],
     'National Museum of Wildlife Art'),
   makeTestQuestion('run2-islands','WORLD · GEOGRAPHY','Name an island in the Caribbean.',
     ['Jamaica','Cuba','Puerto Rico','Hispaniola','Barbados','Trinidad'],
-    ['Saba','Bequia','Nevis','Carriacou','Montserrat','Anegada','Culebra','Vieques','Bonaire','Curaçao','Tobago Cays','Marie-Galante','Dominica','Saint-Barthélemy','Canouan','Mayreau','Redonda','Little Cayman','Inagua','Bimini','Salt Cay','Aves Island'],
+    ['Saba','Bequia','Nevis','Carriacou','Montserrat','Anegada','Culebra','Vieques','Bonaire','Curaçao','Tobago Cays','Marie-Galante','Dominica','Saint-Barthélemy','Canouan','Mayreau','Redonda','Little Cayman','Inagua','Bimini','Salt Cay','Aves Island','Anguilla','Saint Martin','Saint Kitts','Saint Lucia','Grenada','Aruba','Grand Turk','Providenciales','Eleuthera','Abaco','Andros','San Salvador Island','Barbuda','Saint Vincent','Mustique'],
     'Navassa Island'),
   makeTestQuestion('run2-spacecraft','SCIENCE · SPACE','Name a spacecraft or space probe.',
     ['Voyager 1','Voyager 2','Hubble Space Telescope','James Webb Space Telescope','Apollo 11','Perseverance'],
-    ['Pioneer 10','Pioneer 11','Cassini-Huygens','Juno','New Horizons','OSIRIS-REx','Hayabusa2','Dawn','Magellan','Mariner 10','Galileo spacecraft','Rosetta','Stardust','Deep Impact','MESSENGER','Lunar Prospector','Akatsuki','BepiColombo','Lucy','Psyche','Venera 7','IKAROS'],
+    ['Pioneer 10','Pioneer 11','Cassini-Huygens','Juno','New Horizons','OSIRIS-REx','Hayabusa2','Dawn','Magellan','Mariner 10','Galileo spacecraft','Rosetta','Stardust','Deep Impact','MESSENGER','Lunar Prospector','Akatsuki','BepiColombo','Lucy','Psyche','Venera 7','IKAROS','InSight','Spirit rover','Opportunity rover','Curiosity rover','Chang’e 4','Chandrayaan-3','Tianwen-1','Mariner 4','Viking 1','Parker Solar Probe','Solar Orbiter'],
     'ISEE-3'),
   makeTestQuestion('run2-dinosaurs','SCIENCE · PALEONTOLOGY','Name a dinosaur genus.',
     ['Tyrannosaurus','Triceratops','Stegosaurus','Velociraptor','Brachiosaurus','Ankylosaurus'],

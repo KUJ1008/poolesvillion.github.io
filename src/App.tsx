@@ -186,7 +186,7 @@ export default function App() {
         <div className="results-heading"><div><small>FINAL FLIGHT SCORE</small><b>{total}</b><span>/ 700</span></div><div className="final-falcon"><Falcon/><small>{altitude}% ALTITUDE</small></div></div>
         <h1>{total >= 500 ? 'SOARING HIGH.' : total >= 250 ? 'NICE FLIGHT.' : 'KEEP CLIMBING.'}</h1>
         <p className="results-subtitle">Your answers charted a flight through today’s prompts.</p>
-        <div className="result-flight"><div className="result-sky"><div className="result-cloud"/><Falcon style={undefined} className="result-bird" /></div><div className="result-altitude"><i style={{width: altitude + '%'}}/></div><small>HANGAR <span>ALTITUDE {altitude}%</span> HIGHER GROUND</small></div>
+        <div className="result-flight"><div className="result-sky"><div className="result-cloud"/><Falcon className="result-bird" /></div><div className="result-altitude"><i style={{width: altitude + '%'}}/></div><small>HANGAR <span>ALTITUDE {altitude}%</span> HIGHER GROUND</small></div>
         <div className="flight-log"><div className="log-head">FLIGHT LOG <span>RARER ANSWERS FLY HIGHER</span></div>{questions.map((q, i) => { const entry = game.entries[i]; return <div className="log-row" key={q.id}><span className="log-number">0{i + 1}</span><div className="log-answer"><b>{q.prompt}</b><small>{entry?.accepted ? entry.answer + ' · ' + entry.tier : entry?.timedOut ? 'Time expired · ' + q.examples : 'Not accepted · ' + q.examples}</small></div><strong>{entry?.points ?? 0}</strong></div>; })}</div>
         <button className="share-button" onClick={share}><Copy size={16}/>{copied ? 'COPIED TO CLIPBOARD' : 'COPY FLIGHT GRID'}</button>
         <p className="return-note">ONE DAILY FLIGHT · COME BACK TOMORROW</p>

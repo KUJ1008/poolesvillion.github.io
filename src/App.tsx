@@ -42,10 +42,24 @@ const readGame = (date: string): Game | null => {
 const storeGame = (game: Game) => { try { localStorage.setItem(storageKey, JSON.stringify(game)); } catch { /* Local save is optional. */ } };
 
 function Falcon({ className = '' }: { className?: string }) {
-  return <svg className={'falcon ' + className} viewBox="0 0 64 48" role="img" aria-label="Pixel-art falcon">
-    <path d="M3 24 15 18 24 4 30 17 42 8 39 22 60 17 49 29 34 31 27 45 22 32 8 36 15 26Z" fill="currentColor"/>
-    <path d="m24 17 9 4-8 4-6-3Z" fill="#fff1c4"/><path d="m33 21 10 2-9 4-6-2Z" fill="#11131a"/>
-    <path d="m48 21 12-4-9 10Z" fill="#e7b83f"/><path d="m25 31-5 13 9-8 7 8-2-13Z" fill="#e7b83f"/>
+  return <svg className={'falcon ' + className} viewBox="0 0 128 112" role="img" aria-label="Falcon flying upward">
+    <g className="falcon-left-wing">
+      <path d="M61 58 43 39 8 9 24 37 3 27 22 51 8 48 34 69 54 76Z" fill="#171c22"/>
+      <path d="m42 49-23-22 16 28-13-7 22 23 13 2Z" fill="#c18e2f"/>
+      <path d="m29 48-15-12 18 23Z" fill="#f1c75b"/>
+    </g>
+    <g className="falcon-right-wing">
+      <path d="m69 56 12-29 29-22-13 27 23-10-20 24 21-3-28 22-24 13Z" fill="#171c22"/>
+      <path d="m82 48 20-20-13 26 16-7-22 23-17 4Z" fill="#c18e2f"/>
+      <path d="m99 42 16-11-19 23Z" fill="#f1c75b"/>
+    </g>
+    <path d="m55 61 12-19 17-11 10 2-4 12 12 1-12 8-12 4-8 19-10 23-5-22-12 14 5-23Z" fill="#20252b"/>
+    <path d="m79 39 9-13 12-7 11 3-9 8-8 1-4 11Z" fill="#20252b"/>
+    <path d="m105 22 18-5-12 13-10-1Z" fill="#dcae3c"/>
+    <path d="m87 29 4-3 3 4-5 2Z" fill="#f5e7bd"/>
+    <path d="m65 70-18 18 12-5 7-7 8 16-1-19Z" fill="#dcae3c"/>
+    <path d="m75 70 7 19 4-13 8 7-9-19Z" fill="#dcae3c"/>
+    <path d="m59 90-8 9 13-5 4-8Z" fill="#171c22"/>
   </svg>;
 }
 

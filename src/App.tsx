@@ -162,7 +162,7 @@ export default function App() {
   return <div className="app-shell">
     <div className="scanlines"/>
     <header className="topbar">
-      <button className="brand" onClick={() => setScreen(game?.done ? 'results' : 'home')}><span className="brand-crest"><Falcon/></span><span>POOLESVILLION</span></button>
+      <button className="brand" onClick={() => setScreen('home')}><span className="brand-crest"><Falcon/></span><span>POOLESVILLION</span></button>
       <div className="top-meta"><span className="live-dot"/> THE DAILY FLIGHT · RUN {selectedRun} <span className="top-date">{date}</span></div>
       <div className="top-tag">BLACK &amp; GOLD DIVISION</div>
     </header>
@@ -172,7 +172,7 @@ export default function App() {
         <div className="landing-copy"><div className="eyebrow">THE POOLesVILLE DAILY CHALLENGE</div><h1>POOLES<br/><span>VILLION.</span></h1><p className="tagline">Think rare. Fly higher.</p><p className="intro">Seven open-ended prompts. Twenty-five seconds per prompt.<br/>Find as many answers as you can. Rare answers score more.</p>
           <div className="run-switch"><span>TEST FLIGHT</span><button className={selectedRun === 1 ? 'selected' : ''} onClick={() => { setSelectedRun(1); setGame(readGame(date, 1)); setScreen('home'); }}>RUN 1</button><button className={selectedRun === 2 ? 'selected' : ''} onClick={() => { setSelectedRun(2); setGame(readGame(date, 2)); setScreen('home'); }}>RUN 2</button></div><div className="mission-stats"><div><b>07</b><small>PROMPTS</small></div><i/><div><b>25<span>s</span></b><small>PER PROMPT</small></div><i/><div><b>∞</b><small>ATTEMPTS</small></div></div>
           <button className="launch-button" onClick={start}><span>▲</span> {readGame(date, selectedRun) ? readGame(date, selectedRun)!.done ? 'VIEW FLIGHT LOG' : 'RESUME FLIGHT' : 'BEGIN FLIGHT'} <span>▲</span></button>
-          <div className="howto"><span>▼</span> HOW TO PLAY <p>Enter as many valid answers as possible before time runs out. +10, +30, +60, +85, or +100 for a Poolesvillion answer.</p></div>
+          <div className="rarity-guide"><span>THE RARER THE ANSWER, THE HIGHER YOU FLY</span><div><b>PLANKTON <i>+10</i></b><b>SCHOOLER <i>+30</i></b><b>RARE <i>+60</i></b><b>DEEP CUT <i>+85</i></b><b>ONE IN A POOLESVILLION <i>+100</i></b></div></div><div className="howto"><span>▼</span> HOW TO PLAY <p>Seven prompts. 25 seconds each. Enter as many unique accepted answers as you can before time runs out. Rejected answers cost nothing — keep trying.</p></div>
         </div><div className="bottom-coordinate">ONE DAILY FLIGHT <span>·</span> NEW CHALLENGE AT MIDNIGHT ET</div>
       </section>}
 
@@ -207,7 +207,7 @@ export default function App() {
             return <div className={'archive-answer ' + (wasFound ? 'was-found' : '')} key={item.answer}><span>{item.answer}</span><small>{wasFound ? 'FOUND' : item.tier}</small><b>+{item.points}</b></div>;
           })}</div></article>;
         })}</div>
-        <button className="share-button" onClick={share}><Copy size={16}/>{copied ? 'COPIED TO CLIPBOARD' : 'COPY FLIGHT GRID'}</button><p className="return-note">TEST RUN {game.run} COMPLETE · SWITCH RUNS TO PLAY AGAIN</p>
+        <button className="share-button" onClick={() => setScreen('home')}>← BACK TO HOME · SWITCH TEST RUN</button><button className="share-button" onClick={share}><Copy size={16}/>{copied ? 'COPIED TO CLIPBOARD' : 'COPY FLIGHT GRID'}</button><p className="return-note">TEST RUN {game.run} COMPLETE · SWITCH RUNS TO PLAY AGAIN</p>
       </section>}
     </main>
     <footer><span>POOLesVILLE HIGH SCHOOL</span><b>BLACK &amp; GOLD · FLY FALCONS</b><span>EST. DAILY</span></footer>

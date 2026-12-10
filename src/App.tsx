@@ -21,6 +21,14 @@ const dailyQuestions = (date: string, run: 1 | 2) => {
   return list.slice(0, 7);
 };
 const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+const erf = (x: number) => {
+  const sign = x < 0 ? -1 : 1;
+  const z = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * z);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
+  return sign * y;
+};
+const estimatedPercentile = (score: number) => Math.max(0, Math.min(99, Math.round(50 * (1 + erf((score - 280) / (160 * Math.SQRT2))))));
 const editDistance = (a: string, b: string) => {
   const row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
@@ -100,7 +108,8 @@ export default function App() {
   const total = game?.run === selectedRun ? game.attempts.reduce((sum, item) => sum + item.points, 0) : 0;
   const currentAttempts = game?.run === selectedRun ? game.attempts.filter(item => item.questionIndex === game.index) : [];
   const currentAccepted = currentAttempts.filter(item => item.points > 0);
-  const altitude = Math.min(96, Math.round(total / 5));
+  const altitude = Math.min(100, Math.round(total / 7));
+  const percentile = estimatedPercentile(total);
   const answeredIds = new Set(currentAccepted.map(item => item.accepted));
   const timePercent = Math.max(0, Math.min(100, (seconds / ROUND_SECONDS) * 100));
 
@@ -217,8 +226,8 @@ export default function App() {
     </header>
     <main className={screen === 'play' ? 'main-game' : ''}>
       {screen === 'home' && <section className="landing">
-        <div className="sky-scene home-scene"><div className="sun-disc"/><div className="cloud cloud-one"/><div className="cloud cloud-two"/><div className="cloud cloud-three"/><div className="distant-ridge"/><div className="launch-tower"><span/></div><Falcon className="hero-falcon"/><div className="scene-label">POOLesVILLE, MARYLAND <span>39.14° N / 77.42° W</span></div></div>
-        <div className="landing-copy"><div className="eyebrow">THE POOLesVILLE DAILY CHALLENGE</div><h1>POOLES<br/><span>VILLION.</span></h1><p className="tagline">Think rare. Fly higher.</p><p className="intro">Seven open-ended prompts. Twenty-five seconds per prompt.<br/>Try as many answers as you like. Your first valid answer earns the points.</p>
+        <div className="sky-scene home-scene"><div className="sun-disc"/><div className="cloud cloud-one"/><div className="cloud cloud-two"/><div className="cloud cloud-three"/><div className="distant-ridge"/><div className="launch-tower"><span/></div><Falcon className="hero-falcon"/><div className="scene-label">Poolesville, Maryland <span>39.14° N / 77.42° W</span></div></div>
+        <div className="landing-copy"><div className="eyebrow">THE Poolesville Daily Challenge</div><h1>POOLES<br/><span>VILLION.</span></h1><p className="tagline">Think rare. Fly higher.</p><p className="intro">Seven open-ended prompts. Twenty-five seconds per prompt.<br/>Try as many answers as you like. Your first valid answer earns the points.</p>
           <div className="run-switch"><span>TEST FLIGHT</span><button className={selectedRun === 1 ? 'selected' : ''} onClick={() => { setSelectedRun(1); setGame(readGame(date, 1)); setScreen('home'); }}>RUN 1</button><button className={selectedRun === 2 ? 'selected' : ''} onClick={() => { setSelectedRun(2); setGame(readGame(date, 2)); setScreen('home'); }}>RUN 2</button></div><div className="mission-stats"><div><b>07</b><small>PROMPTS</small></div><i/><div><b>25<span>s</span></b><small>PER PROMPT</small></div><i/><div><b>∞</b><small>TRIES / PROMPT</small></div></div>
           <button className="launch-button" onClick={start}><span>▲</span> {readGame(date, selectedRun) ? readGame(date, selectedRun)!.done ? 'VIEW FLIGHT LOG' : 'RESUME FLIGHT' : 'BEGIN FLIGHT'} <span>▲</span></button>
           <div className="rarity-guide"><span>THE RARER THE ANSWER, THE HIGHER YOU FLY</span><div><b>FIRST FLIGHT <i>+10</i></b><b>WINGED <i>+30</i></b><b>HIGH SOARER <i>+60</i></b><b>STRATOSPHERE <i>+85</i></b><b>ONE IN A POOLESVILLION <i>+100</i></b></div></div><div className="howto"><span>▼</span> HOW TO PLAY <p>Seven prompts. Unlimited attempts for 25 seconds. Misses score zero; your first valid answer reveals its flight tier and points.</p></div>
@@ -229,15 +238,15 @@ export default function App() {
         <div className="game-hud"><div><small>FLIGHT SCORE</small><b>{String(total).padStart(4, '0')}</b></div><div className="question-progress">{Array.from({length: 7}, (_, i) => <i key={i} className={i < game.index ? 'done' : i === game.index ? 'current' : ''}/>)}</div><div className="timer-readout"><small>PROMPT {game.index + 1}/7 · TIME LEFT</small><b className={seconds <= 7 ? 'urgent' : ''}>00:{String(seconds).padStart(2, '0')}</b></div></div>
         <div className="timer-track" aria-label={seconds + ' seconds remaining'}><i style={{ width: timePercent + '%' }}/></div>
         <div className="flight-world">
-          <div className="world-scroll" style={{ transform: 'translateY(' + Math.round(altitude * 1.5) + 'px)' }}>
-            <div className="world-sun"/>
+          <div className="world-scroll" style={{ transform: 'translateY(' + Math.round(altitude * 2.1) + 'px)' }}>
+            <div className="altitude-layer forest-layer"/><div className="altitude-layer cloud-layer"/><div className="altitude-layer balloon-layer"/><div className="altitude-layer aircraft-layer"/><div className="altitude-layer stratosphere-layer"/><div className="altitude-layer everest-layer"/><div className="world-sun"/>
             <div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
             <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/>
             <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/>
             <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
           </div>
           <div className="altitude-scale"><span>HIGH ALTITUDE</span><span>80,000 FT</span><span>60,000 FT</span><span>40,000 FT</span><span>20,000 FT</span><span>TAKEOFF</span></div>
-          <div className="falcon-marker"><Falcon/></div>
+          <div className="falcon-marker" style={{ top: `calc(66% - ${altitude * 0.32}px)` }}><Falcon/></div>
           <div className="flight-caption"><b>ALTITUDE GAIN</b><span>+{total} FT</span></div>
         </div>
         <div className="prompt-panel">
@@ -259,7 +268,7 @@ export default function App() {
             <div className="hot-air-balloon balloon-one"/><div className="hot-air-balloon balloon-two"/>
             <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
           </div>
-          <div className="reveal-falcon"><Falcon/></div>
+          <div className="reveal-falcon" style={{ top: `calc(57% - ${altitude * 0.32}px)` }}><Falcon/></div>
           <div className="reveal-hud"><span>ALTITUDE</span><b>{total.toLocaleString()} FT</b></div>
           <div className="reveal-card">
             <div className="reveal-bubbles">◌ ◦</div>
@@ -275,18 +284,29 @@ export default function App() {
       {screen === 'results' && game && <section className="results-screen">
         <div className="eyebrow">FLIGHT LOG · RUN {game.run} · {game.date}</div><div className="results-heading"><div><small>FINAL FLIGHT SCORE</small><b>{total}</b><span>PTS</span></div><div className="final-falcon"><Falcon/><small>{total} FLIGHT POINTS</small></div></div>
         <h1>FLIGHT COMPLETE.</h1><p className="results-subtitle">All accepted answers from this seven-prompt test set.</p>
-        <div className="result-flight"><div className="result-sky"><div className="result-cloud"/><Falcon className="result-bird"/></div><div className="result-altitude"><i style={{width: altitude + '%'}}/></div></div>
+        <div className="result-flight"><div className="result-sky"><div className="result-cloud"/><Falcon className="result-bird"/></div><div className="result-altitude"><i style={{width: altitude + '%'}}/></div></div><section className="score-analysis">
+          <div className="score-analysis-heading"><div><small>DAILY FLIGHT DISTRIBUTION</small><b>YOUR SCORE: {total} / 700</b></div><div className="percentile-readout"><strong>{percentile}%</strong><span>ESTIMATED PERCENTILE</span></div></div>
+          <svg className="score-curve" viewBox="0 0 760 190" role="img" aria-label={`Estimated score distribution. Your score is ${total} out of 700.`}>
+            <defs><linearGradient id="curveFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#5bd2df" stopOpacity=".28"/><stop offset="100%" stopColor="#5bd2df" stopOpacity="0"/></linearGradient></defs>
+            <path d="M24 148 C120 148 150 132 210 82 C255 45 295 24 350 24 C415 24 455 62 505 103 C560 145 625 148 736 148 L736 164 L24 164Z" fill="url(#curveFill)"/>
+            <path d="M24 148 C120 148 150 132 210 82 C255 45 295 24 350 24 C415 24 455 62 505 103 C560 145 625 148 736 148" fill="none" stroke="#59c7d7" strokeWidth="3"/>
+            <line x1={24 + total / 700 * 712} y1="18" x2={24 + total / 700 * 712} y2="164" stroke="#f06b9b" strokeWidth="2"/><circle cx={24 + total / 700 * 712} cy="148" r="6" fill="#f06b9b"/>
+            <text x="24" y="184" fill="#8498a9" fontSize="12">0</text><text x="736" y="184" fill="#8498a9" fontSize="12" textAnchor="end">700</text>
+            <text x={Math.min(690, Math.max(34, 24 + total / 700 * 712))} y="13" fill="#f06b9b" fontSize="12" textAnchor="middle">YOU</text>
+          </svg>
+          <p>MODELLED SCORE DISTRIBUTION · LIVE PLAYER RESULTS ARE NOT CONNECTED YET.</p>
+        </section>
         <div className="answer-archive">{questions.map((q, i) => {
           const found = game.attempts.filter(item => item.questionIndex === i);
           const possible = q.answers;
-          return <article className="archive-question" key={q.id}><header><span>0{i + 1} · {q.category}</span><b>{found.reduce((sum, item) => sum + item.points, 0)} PTS</b></header><h2>{q.prompt}</h2><div className="archive-answers">{possible.map(item => {
+          return <details className="archive-question" key={q.id}><summary><span>0{i + 1} · {q.category} — {q.prompt}</span><b>{found.reduce((sum, item) => sum + item.points, 0)} PTS</b><i>{possible.length} POSSIBLE ANSWERS</i></summary><div className="archive-answers">{possible.map(item => {
             const wasFound = found.some(entry => entry.accepted === item.answer);
             return <div className={'archive-answer ' + (wasFound ? 'was-found' : '')} key={item.answer}><span>{item.answer}</span><small>{wasFound ? 'FOUND' : item.tier}</small><b>+{item.points}</b></div>;
-          })}</div></article>;
+          })}</div></details>;
         })}</div>
         <button className="share-button" onClick={() => setScreen('home')}>← BACK TO HOME · SWITCH TEST RUN</button><button className="share-button" onClick={share}><Copy size={16}/>{copied ? 'COPIED TO CLIPBOARD' : 'COPY FLIGHT GRID'}</button><p className="return-note">TEST RUN {game.run} COMPLETE · SWITCH RUNS TO PLAY AGAIN</p>
       </section>}
     </main>
-    <footer><span>POOLesVILLE HIGH SCHOOL</span><b>BLACK &amp; GOLD · FLY FALCONS</b><span>EST. DAILY</span></footer>
+    <footer><span>Poolesville High School</span><b>BLACK &amp; GOLD · FLY FALCONS</b><span>EST. DAILY</span></footer>
   </div>;
 }

@@ -5,7 +5,7 @@ import { bank, testRunTwo, type Question } from './questions';
 type Attempt = { value: string; accepted: string; points: number; tier: string; corrected: boolean; questionIndex: number };
 type Game = { date: string; run: 1 | 2; ids: string[]; index: number; attempts: Attempt[]; deadline: number; done: boolean };
 type Screen = 'home' | 'play' | 'results';
-const storageKey = 'poolesvillion.test.v4';
+const storageKey = 'poolesvillion.test.v5';
 const ROUND_SECONDS = 25;
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const hash = (s: string) => Array.from(s).reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
@@ -97,18 +97,31 @@ export default function App() {
   }, [date, selectedRun]);
 
   const save = (next: Game) => { storeGame(next); setGame(next); };
-  const finishQuestion = () => {
-    if (!game || game.done || Date.now() < game.deadline) return;
+  const revealTimeout = () => {
+    if (!game || game.done || screen !== 'play') return;
+    setAnswer('');
+    setNotice('TIME EXPIRED — NO ANSWER SUBMITTED');
+    setScreen('reveal');
+  };
+
+  const nextQuestion = () => {
+    if (!game || game.done) return;
     const nextIndex = game.index + 1;
-    const next: Game = { ...game, index: nextIndex, deadline: Date.now() + ROUND_SECONDS * 1000, done: nextIndex >= 7 };
+    if (nextIndex >= 7) {
+      const completed: Game = { ...game, index: 7, done: true };
+      save(completed);
+      setScreen('results');
+      return;
+    }
+    const next: Game = { ...game, index: nextIndex, deadline: Date.now() + ROUND_SECONDS * 1000 };
     save(next);
     setAnswer('');
     setNotice('');
-    if (next.done) setScreen('results');
+    setScreen('play');
   };
 
   useEffect(() => {
-    if (screen === 'play' && game && !game.done && seconds === 0) finishQuestion();
+    if (screen === 'play' && game && !game.done && seconds === 0) revealTimeout();
   }, [seconds, screen, game?.index, game?.deadline]);
 
   const start = () => {
@@ -149,7 +162,8 @@ export default function App() {
     const nextAttempt: Attempt = { value: raw, accepted: canonical, points: match.item.points, tier: match.item.tier, corrected, questionIndex: game.index };
     save({ ...game, attempts: [...game.attempts, nextAttempt] });
     setAnswer('');
-    setNotice(corrected ? 'AUTO-CORRECTED: ' + canonical.toUpperCase() + '  +' + match.item.points : 'FOUND: ' + canonical.toUpperCase() + '  +' + match.item.points);
+    setNotice(corrected ? 'AUTO-CORRECTED: ' + canonical.toUpperCase() : 'ANSWER LOCKED: ' + canonical.toUpperCase());
+    setScreen('reveal');
   };
 
   const share = async () => {
@@ -179,20 +193,47 @@ export default function App() {
       {screen === 'play' && game && question && <section className="game-screen">
         <div className="game-hud"><div><small>FLIGHT SCORE</small><b>{String(total).padStart(4, '0')}</b></div><div className="question-progress">{Array.from({length: 7}, (_, i) => <i key={i} className={i < game.index ? 'done' : i === game.index ? 'current' : ''}/>)}</div><div className="timer-readout"><small>PROMPT {game.index + 1}/7 · TIME LEFT</small><b className={seconds <= 7 ? 'urgent' : ''}>00:{String(seconds).padStart(2, '0')}</b></div></div>
         <div className="flight-world">
-          <div className="world-sun"/><div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
-          <div className="altitude-scale"><span>HIGH</span><span/><span/><span/><span>HANGAR</span></div>
-          <div className="flight-lane"><div className="flight-track"/><div className="falcon-marker" style={{bottom: 'calc(' + altitude + '% - 22px)'}}><Falcon/></div></div>
-          <div className="groundline"/><div className="flight-caption"><b>ALTITUDE</b><span>{total} FT</span></div>
-          <div className="flight-stars">✦　·　✧　　·　✦</div>
+          <div className="world-scroll" style={{ transform: 'translateY(' + Math.round(altitude * 1.5) + 'px)' }}>
+            <div className="world-sun"/>
+            <div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
+            <div className="sky-plane plane-one"/><div className="sky-plane plane-two"/>
+            <div className="hot-air-balloon balloon-one"/><div className="hot-air-balloon balloon-two"/>
+            <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
+          </div>
+          <div className="altitude-scale"><span>HIGH ALTITUDE</span><span>80,000 FT</span><span>60,000 FT</span><span>40,000 FT</span><span>20,000 FT</span><span>TAKEOFF</span></div>
+          <div className="falcon-marker"><Falcon/></div>
+          <div className="flight-caption"><b>ALTITUDE GAIN</b><span>+{total} FT</span></div>
         </div>
         <div className="prompt-panel">
           <div className="prompt-kicker">PROMPT {game.index + 1} OF 7 <span>·</span> {question.category}</div>
           <h2>{question.prompt}</h2>
-          <p>Keep going — every unique accepted answer earns points.</p>
+          <p>One answer. One chance. Submit before the 25-second timer expires.</p>
           <form onSubmit={submit}><input autoFocus value={answer} onChange={event => setAnswer(event.target.value)} placeholder="ENTER AN ANSWER..." aria-label="Your answer" autoComplete="off"/><button type="submit" disabled={!answer.trim()} aria-label="Submit answer"><ArrowRight size={20}/></button></form>
           <div className={'answer-notice ' + (notice.startsWith('NOT FOUND') ? 'not-found' : notice.startsWith('ALREADY') ? 'duplicate' : 'found')}>{notice || 'UNLIMITED GUESSES · ONE SCORE PER UNIQUE ANSWER'}</div>
-          <div className="accepted-strip"><span>FOUND THIS ROUND</span><div>{currentAccepted.length ? currentAccepted.map(item => <b key={item.accepted}>{item.accepted} <i>+{item.points}</i></b>) : <small>NO ANSWERS YET — TAKE YOUR SHOT</small>}</div></div>
+          <div className="accepted-strip"><span>YOUR ANSWER</span><div>{currentAccepted.length ? currentAccepted.map(item => <b key={item.accepted}>{item.accepted} <i>+{item.points}</i></b>) : <small>ONE SUBMISSION ONLY</small>}</div></div>
         </div>
+      </section>}
+
+
+      {screen === 'reveal' && game && question && <section className="reveal-screen">
+        <div className="reveal-world">
+          <div className="world-scroll" style={{ transform: 'translateY(' + Math.round(altitude * 1.5) + 'px)' }}>
+            <div className="world-sun"/><div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
+            <div className="sky-plane plane-one"/><div className="sky-plane plane-two"/>
+            <div className="hot-air-balloon balloon-one"/><div className="hot-air-balloon balloon-two"/>
+            <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
+          </div>
+          <div className="reveal-falcon"><Falcon/></div>
+          <div className="reveal-hud"><span>ALTITUDE</span><b>{total.toLocaleString()} FT</b></div>
+          <div className="reveal-card">
+            <div className="reveal-bubbles">◌ ◦</div>
+            <div className="reveal-tier">{currentAccepted[0]?.tier ?? 'TIME EXPIRED'}</div>
+            <h2>{currentAccepted[0]?.accepted ?? 'NO ANSWER'}</h2>
+            <div className="reveal-points">{currentAccepted[0] ? '+' + currentAccepted[0].points + ' PTS' : '0 PTS'} <span>·</span> {currentAccepted[0] ? 'CLIMB ' + currentAccepted[0].points + ' FT' : 'NO ALTITUDE GAIN'}</div>
+            <p>{currentAccepted[0] ? 'Your answer has been recorded.' : 'The window closed before an answer was submitted.'}</p>
+          </div>
+        </div>
+        <div className="reveal-footer"><div><small>TOTAL FLIGHT SCORE</small><b>{total} <span>PTS</span></b></div><div><small>PROMPT</small><b>{game.index + 1} / 7</b></div><button className="launch-button" onClick={nextQuestion}>{game.index === 6 ? 'VIEW FLIGHT RESULTS' : 'NEXT PROMPT'} <span>▲</span></button></div>
       </section>}
 
       {screen === 'results' && game && <section className="results-screen">

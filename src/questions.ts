@@ -1,26 +1,20 @@
 export type Answer = { answer: string; aliases?: string[]; points: number; tier: string };
 export type Question = { id: string; category: string; prompt: string; examples: string; answers: Answer[] };
 
+const marylandMunicipalities = ["Aberdeen","Accident","Annapolis","Baltimore","Barclay","Barnesville","Barton","Bel Air","Berlin","Berwyn Heights","Betterton","Bladensburg","Boonsboro","Bowie","Brentwood","Brookeville","Brookview","Brunswick","Burkittsville","Cambridge","Capitol Heights","Cecilton","Centreville","Charlestown","Chesapeake Beach","Chesapeake City","Chestertown","Cheverly","Chevy Chase Town","Chevy Chase Village Section 3","Chevy Chase Village Section 5","Chevy Chase View","Chevy Chase Village","Church Creek","Church Hill","Clear Spring","College Park","Colmar Manor","Cottage City","Crisfield","Cumberland","Deer Park","Delmar","Denton","District Heights","Eagle Harbor","East New Market","Easton","Edmonston","Eldorado","Elkton","Emmitsburg","Fairmount Heights","Federalsburg","Forest Heights","Frederick","Friendsville","Frostburg","Fruitland","Funkstown","Gaithersburg","Galena","Galestown","Garrett Park","Glen Echo","Glenarden","Goldsboro","Grantsville","Greenbelt","Greensboro","Hagerstown","Hampstead","Hancock","Havre de Grace","Hebron","Henderson","Highland Beach","Hillsboro","Hurlock","Hyattsville","Indian Head","Keedysville","Kensington","Kitzmiller","La Plata","Landover Hills","Laurel","Laytonsville","Leonardtown","Loch Lynn Heights","Lonaconing","Luke","Manchester","Mardela Springs","Martin's Additions","Marydel","Middletown","Midland","Millington","Morningside","Mount Airy","Mount Rainier","Mountain Lake Park","Myersville","New Carrollton","New Market","New Windsor","North Beach","North Brentwood","North Chevy Chase","North East","Oakland","Ocean City","Oxford","Perryville","Pittsville","Pocomoke City","Poolesville","Port Deposit","Port Tobacco","Preston","Princess Anne","Queen Anne","Queenstown","Ridgely","Rising Sun","Riverdale Park","Rock Hall","Rockville","Rosemont","St. Michaels","Salisbury","Seat Pleasant","Secretary","Sharpsburg","Sharptown","Smithsburg","Snow Hill","Somerset","Sudlersville","Sykesville","Takoma Park","Taneytown","Templeville","Thurmont","Trappe","Union Bridge","University Park","Upper Marlboro","Vienna","Walkersville","Washington Grove","Westernport","Westminster","Willards","Williamsport","Woodsboro"];
+
 export const bank: Question[] = [
   {
     id: 'maryland-towns',
     category: 'MARYLAND · PLACES',
     prompt: 'Name a town or city in Maryland.',
     examples: 'Baltimore, Rockville, Cumberland, or Crisfield',
-    answers: [
-      { answer: 'Baltimore', points: 10, tier: 'COMMON' },
-      { answer: 'Rockville', points: 10, tier: 'COMMON' },
-      { answer: 'Bethesda', points: 10, tier: 'COMMON' },
-      { answer: 'Gaithersburg', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Frederick', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Annapolis', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Hagerstown', points: 30, tier: 'UNCOMMON' },
-      { answer: 'Easton', points: 60, tier: 'RARE' },
-      { answer: 'Frostburg', points: 60, tier: 'RARE' },
-      { answer: 'Crisfield', points: 85, tier: 'ULTRA RARE' },
-      { answer: 'Lonaconing', points: 85, tier: 'ULTRA RARE' },
-      { answer: 'Westernport', points: 100, tier: 'ONE IN A POOLESVILLION' }
-    ]
+    answers: marylandMunicipalities.map((answer, index) => ({
+      answer,
+      aliases: answer === 'Chevy Chase Town' ? ['Town of Chevy Chase'] : answer === 'Chevy Chase Village Section 3' ? ['Chevy Chase Section 3'] : answer === 'Chevy Chase Village Section 5' ? ['Chevy Chase Section 5'] : answer === "Martin's Additions" ? ['Martins Additions'] : [],
+      points: index === 0 || index === 1 ? 10 : index === 2 || index === 3 ? 30 : index === 4 || index === 5 ? 60 : answer === 'Westernport' ? 100 : 85,
+      tier: index === 0 || index === 1 ? 'PLANKTON' : index === 2 || index === 3 ? 'SCHOOLER' : index === 4 || index === 5 ? 'RARE' : answer === 'Westernport' ? 'ONE IN A POOLESVILLION' : 'DEEP CUT'
+    }))
   },
   {
     id: 'national-parks',

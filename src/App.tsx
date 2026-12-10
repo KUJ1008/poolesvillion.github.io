@@ -4,7 +4,7 @@ import { bank, testRunTwo, type Question } from './questions';
 
 type Attempt = { value: string; accepted: string; points: number; tier: string; corrected: boolean; questionIndex: number };
 type Game = { date: string; run: 1 | 2; ids: string[]; index: number; attempts: Attempt[]; deadline: number; done: boolean; revealed?: boolean };
-type Screen = 'home' | 'play' | 'results';
+type Screen = 'home' | 'play' | 'reveal' | 'results';
 const storageKey = 'poolesvillion.test.v5';
 const ROUND_SECONDS = 25;
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());

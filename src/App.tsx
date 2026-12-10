@@ -264,8 +264,8 @@ export default function App() {
         <div className="reveal-world">
           <div className="world-scroll" style={{ transform: 'translateY(' + Math.round(altitude * 1.5) + 'px)' }}>
             <div className="world-sun"/><div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
-            <div className="sky-plane plane-one"/><div className="sky-plane plane-two"/>
-            <div className="hot-air-balloon balloon-one"/><div className="hot-air-balloon balloon-two"/>
+            <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/>
+            <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/>
             <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
           </div>
           <div className="reveal-falcon" style={{ top: `calc(57% - ${altitude * 0.32}px)` }}><Falcon/></div>

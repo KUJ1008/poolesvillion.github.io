@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ArrowRight, Copy } from 'lucide-react';
-import { bank, type Question } from './questions';
+import { bank, testRunTwo, type Question } from './questions';
 
 type Attempt = { value: string; accepted: string; points: number; tier: string; corrected: boolean; questionIndex: number };
-type Game = { date: string; ids: string[]; index: number; attempts: Attempt[]; deadline: number; done: boolean };
+type Game = { date: string; run: 1 | 2; ids: string[]; index: number; attempts: Attempt[]; deadline: number; done: boolean };
 type Screen = 'home' | 'play' | 'results';
-const storageKey = 'poolesvillion.daily.v3';
+const storageKey = 'poolesvillion.test.v4';
 const ROUND_SECONDS = 25;
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const hash = (s: string) => Array.from(s).reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-const dailyQuestions = (date: string) => {
-  const list = [...bank];
+const dailyQuestions = (date: string, run: 1 | 2) => {
+  const source = run === 1 ? bank : testRunTwo;
+  const list = [...source];
   let seed = hash(date + 'poolesvillion-flight');
   for (let i = list.length - 1; i > 0; i--) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -33,13 +34,13 @@ const editDistance = (a: string, b: string) => {
   }
   return row[b.length];
 };
-const readGame = (date: string): Game | null => {
+const readGame = (date: string, run: 1 | 2): Game | null => {
   try {
-    const value = JSON.parse(localStorage.getItem(storageKey) || 'null') as Game | null;
-    return value?.date === date && Array.isArray(value.attempts) && Array.isArray(value.ids) ? value : null;
+    const value = JSON.parse(localStorage.getItem(storageKey + '.' + run) || 'null') as Game | null;
+    return value?.date === date && value.run === run && Array.isArray(value.attempts) && Array.isArray(value.ids) ? value : null;
   } catch { return null; }
 };
-const storeGame = (game: Game) => { try { localStorage.setItem(storageKey, JSON.stringify(game)); } catch { /* Local save is optional. */ } };
+const storeGame = (game: Game) => { try { localStorage.setItem(storageKey + '.' + game.run, JSON.stringify(game)); } catch { /* Local save is optional. */ } };
 
 function Falcon({ className = '' }: { className?: string }) {
   return <svg className={'falcon ' + className} viewBox="0 0 128 112" role="img" aria-label="Falcon flying upward">
@@ -65,17 +66,18 @@ function Falcon({ className = '' }: { className?: string }) {
 
 export default function App() {
   const [date, setDate] = useState(today);
-  const [game, setGame] = useState<Game | null>(() => readGame(today()));
-  const [screen, setScreen] = useState<Screen>(() => readGame(today()) ? (readGame(today())!.done ? 'results' : 'play') : 'home');
+  const [selectedRun, setSelectedRun] = useState<1 | 2>(1);
+  const [game, setGame] = useState<Game | null>(() => readGame(today(), 1));
+  const [screen, setScreen] = useState<Screen>('home');
   const [answer, setAnswer] = useState('');
   const [notice, setNotice] = useState('');
   const [now, setNow] = useState(Date.now());
   const [copied, setCopied] = useState(false);
-  const questions = useMemo(() => game ? game.ids.map(id => bank.find(q => q.id === id)).filter((q): q is Question => !!q) : dailyQuestions(date), [game, date]);
+  const questions = useMemo(() => { const source = selectedRun === 1 ? bank : testRunTwo; return game && game.run === selectedRun ? game.ids.map(id => source.find(q => q.id === id)).filter((q): q is Question => !!q) : dailyQuestions(date, selectedRun); }, [game, date, selectedRun]);
   const question = game && !game.done ? questions[game.index] : undefined;
   const seconds = game && !game.done ? Math.max(0, Math.ceil((game.deadline - now) / 1000)) : 0;
-  const total = game?.attempts.reduce((sum, item) => sum + item.points, 0) ?? 0;
-  const currentAttempts = game?.attempts.filter(item => item.questionIndex === game.index) ?? [];
+  const total = game?.run === selectedRun ? game.attempts.reduce((sum, item) => sum + item.points, 0) : 0;
+  const currentAttempts = game?.run === selectedRun ? game.attempts.filter(item => item.questionIndex === game.index) : [];
   const currentAccepted = currentAttempts.filter(item => item.points > 0);
   const altitude = Math.min(96, Math.round(total / 5));
   const answeredIds = new Set(currentAccepted.map(item => item.accepted));
@@ -85,14 +87,14 @@ export default function App() {
       setNow(Date.now());
       const currentDate = today();
       if (currentDate !== date) {
-        const saved = readGame(currentDate);
+        const saved = readGame(currentDate, selectedRun);
         setDate(currentDate);
         setGame(saved);
-        setScreen(saved?.done ? 'results' : saved ? 'play' : 'home');
+        setScreen('home');
       }
     }, 200);
     return () => window.clearInterval(timer);
-  }, [date]);
+  }, [date, selectedRun]);
 
   const save = (next: Game) => { storeGame(next); setGame(next); };
   const finishQuestion = () => {
@@ -110,10 +112,11 @@ export default function App() {
   }, [seconds, screen, game?.index, game?.deadline]);
 
   const start = () => {
-    if (game?.done) { setScreen('results'); return; }
-    if (game) { setScreen('play'); return; }
-    const selected = dailyQuestions(date);
-    const next: Game = { date, ids: selected.map(q => q.id), index: 0, attempts: [], deadline: Date.now() + ROUND_SECONDS * 1000, done: false };
+    const saved = readGame(date, selectedRun);
+    if (saved?.done) { setGame(saved); setScreen('results'); return; }
+    if (saved) { setGame(saved); setScreen('play'); return; }
+    const selected = dailyQuestions(date, selectedRun);
+    const next: Game = { date, run: selectedRun, ids: selected.map(q => q.id), index: 0, attempts: [], deadline: Date.now() + ROUND_SECONDS * 1000, done: false };
     save(next);
     setScreen('play');
   };
@@ -160,15 +163,15 @@ export default function App() {
     <div className="scanlines"/>
     <header className="topbar">
       <button className="brand" onClick={() => setScreen(game?.done ? 'results' : 'home')}><span className="brand-crest"><Falcon/></span><span>POOLESVILLION</span></button>
-      <div className="top-meta"><span className="live-dot"/> THE DAILY FLIGHT <span className="top-date">{date}</span></div>
+      <div className="top-meta"><span className="live-dot"/> THE DAILY FLIGHT · RUN {selectedRun} <span className="top-date">{date}</span></div>
       <div className="top-tag">BLACK &amp; GOLD DIVISION</div>
     </header>
     <main className={screen === 'play' ? 'main-game' : ''}>
       {screen === 'home' && <section className="landing">
         <div className="sky-scene home-scene"><div className="sun-disc"/><div className="cloud cloud-one"/><div className="cloud cloud-two"/><div className="cloud cloud-three"/><div className="distant-ridge"/><div className="launch-tower"><span/></div><Falcon className="hero-falcon"/><div className="scene-label">POOLesVILLE, MARYLAND <span>39.14° N / 77.42° W</span></div></div>
         <div className="landing-copy"><div className="eyebrow">THE POOLesVILLE DAILY CHALLENGE</div><h1>POOLES<br/><span>VILLION.</span></h1><p className="tagline">Think rare. Fly higher.</p><p className="intro">Seven open-ended prompts. Twenty-five seconds per prompt.<br/>Find as many answers as you can. Rare answers score more.</p>
-          <div className="mission-stats"><div><b>07</b><small>PROMPTS</small></div><i/><div><b>25<span>s</span></b><small>PER PROMPT</small></div><i/><div><b>∞</b><small>ATTEMPTS</small></div></div>
-          <button className="launch-button" onClick={start}><span>▲</span> {game ? game.done ? 'VIEW FLIGHT LOG' : 'RESUME FLIGHT' : 'BEGIN DESCENT'} <span>▲</span></button>
+          <div className="run-switch"><span>TEST FLIGHT</span><button className={selectedRun === 1 ? 'selected' : ''} onClick={() => { setSelectedRun(1); setGame(readGame(date, 1)); setScreen('home'); }}>RUN 1</button><button className={selectedRun === 2 ? 'selected' : ''} onClick={() => { setSelectedRun(2); setGame(readGame(date, 2)); setScreen('home'); }}>RUN 2</button></div><div className="mission-stats"><div><b>07</b><small>PROMPTS</small></div><i/><div><b>25<span>s</span></b><small>PER PROMPT</small></div><i/><div><b>∞</b><small>ATTEMPTS</small></div></div>
+          <button className="launch-button" onClick={start}><span>▲</span> {readGame(date, selectedRun) ? readGame(date, selectedRun)!.done ? 'VIEW FLIGHT LOG' : 'RESUME FLIGHT' : 'BEGIN FLIGHT'} <span>▲</span></button>
           <div className="howto"><span>▼</span> HOW TO PLAY <p>Enter as many valid answers as possible before time runs out. +10, +30, +60, +85, or +100 for a Poolesvillion answer.</p></div>
         </div><div className="bottom-coordinate">ONE DAILY FLIGHT <span>·</span> NEW CHALLENGE AT MIDNIGHT ET</div>
       </section>}
@@ -193,8 +196,8 @@ export default function App() {
       </section>}
 
       {screen === 'results' && game && <section className="results-screen">
-        <div className="eyebrow">DAILY FLIGHT LOG · {game.date}</div><div className="results-heading"><div><small>FINAL FLIGHT SCORE</small><b>{total}</b><span>PTS</span></div><div className="final-falcon"><Falcon/><small>{total} FLIGHT POINTS</small></div></div>
-        <h1>FLIGHT COMPLETE.</h1><p className="results-subtitle">Every accepted answer from today’s seven prompts.</p>
+        <div className="eyebrow">FLIGHT LOG · RUN {game.run} · {game.date}</div><div className="results-heading"><div><small>FINAL FLIGHT SCORE</small><b>{total}</b><span>PTS</span></div><div className="final-falcon"><Falcon/><small>{total} FLIGHT POINTS</small></div></div>
+        <h1>FLIGHT COMPLETE.</h1><p className="results-subtitle">All accepted answers from this seven-prompt test set.</p>
         <div className="result-flight"><div className="result-sky"><div className="result-cloud"/><Falcon className="result-bird"/></div><div className="result-altitude"><i style={{width: altitude + '%'}}/></div></div>
         <div className="answer-archive">{questions.map((q, i) => {
           const found = game.attempts.filter(item => item.questionIndex === i);
@@ -204,7 +207,7 @@ export default function App() {
             return <div className={'archive-answer ' + (wasFound ? 'was-found' : '')} key={item.answer}><span>{item.answer}</span><small>{wasFound ? 'FOUND' : item.tier}</small><b>+{item.points}</b></div>;
           })}</div></article>;
         })}</div>
-        <button className="share-button" onClick={share}><Copy size={16}/>{copied ? 'COPIED TO CLIPBOARD' : 'COPY FLIGHT GRID'}</button><p className="return-note">ONE DAILY FLIGHT · COME BACK TOMORROW</p>
+        <button className="share-button" onClick={share}><Copy size={16}/>{copied ? 'COPIED TO CLIPBOARD' : 'COPY FLIGHT GRID'}</button><p className="return-note">TEST RUN {game.run} COMPLETE · SWITCH RUNS TO PLAY AGAIN</p>
       </section>}
     </main>
     <footer><span>POOLesVILLE HIGH SCHOOL</span><b>BLACK &amp; GOLD · FLY FALCONS</b><span>EST. DAILY</span></footer>

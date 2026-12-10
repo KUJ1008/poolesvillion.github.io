@@ -51,24 +51,30 @@ const readGame = (date: string, run: 1 | 2): Game | null => {
 const storeGame = (game: Game) => { try { localStorage.setItem(storageKey + '.' + game.run, JSON.stringify(game)); } catch { /* Local save is optional. */ } };
 
 function Falcon({ className = '' }: { className?: string }) {
-  return <svg className={'falcon ' + className} viewBox="0 0 128 112" role="img" aria-label="Falcon flying upward">
-    <g className="falcon-left-wing">
-      <path d="M61 58 43 39 8 9 24 37 3 27 22 51 8 48 34 69 54 76Z" fill="#171c22"/>
-      <path d="m42 49-23-22 16 28-13-7 22 23 13 2Z" fill="#c18e2f"/>
-      <path d="m29 48-15-12 18 23Z" fill="#f1c75b"/>
+  return <svg className={'falcon ' + className} viewBox="0 0 180 120" role="img" aria-label="Peregrine falcon soaring with wings spread" xmlns="http://www.w3.org/2000/svg">
+    <g className="falcon-wings">
+      <path d="M83 48 C67 34 48 16 15 5 L27 22 4 15 21 34 2 30 23 49 8 49 37 67 57 71 88 67Z" fill="#263b50" stroke="#101e2b" strokeWidth="3" strokeLinejoin="round"/>
+      <path d="M97 48 C113 34 132 16 165 5 L153 22 176 15 159 34 178 30 157 49 172 49 143 67 123 71 92 67Z" fill="#263b50" stroke="#101e2b" strokeWidth="3" strokeLinejoin="round"/>
+      <path d="M17 8 37 27 25 24 48 48 33 43 58 64 39 58 22 42Z" fill="#49647a"/>
+      <path d="M163 8 143 27 155 24 132 48 147 43 122 64 141 58 158 42Z" fill="#49647a"/>
+      <path d="M34 22 51 37 43 36 65 57 53 54 73 67 58 65 43 49Z" fill="#7890a0"/>
+      <path d="M146 22 129 37 137 36 115 57 127 54 107 67 122 65 137 49Z" fill="#7890a0"/>
+      <path d="M12 31 30 47 20 44 39 60 25 55 9 42Z" fill="#172b3b"/>
+      <path d="M168 31 150 47 160 44 141 60 155 55 171 42Z" fill="#172b3b"/>
     </g>
-    <g className="falcon-right-wing">
-      <path d="m69 56 12-29 29-22-13 27 23-10-20 24 21-3-28 22-24 13Z" fill="#171c22"/>
-      <path d="m82 48 20-20-13 26 16-7-22 23-17 4Z" fill="#c18e2f"/>
-      <path d="m99 42 16-11-19 23Z" fill="#f1c75b"/>
-    </g>
-    <path d="m55 61 12-19 17-11 10 2-4 12 12 1-12 8-12 4-8 19-10 23-5-22-12 14 5-23Z" fill="#20252b"/>
-    <path d="m79 39 9-13 12-7 11 3-9 8-8 1-4 11Z" fill="#20252b"/>
-    <path d="m105 22 18-5-12 13-10-1Z" fill="#dcae3c"/>
-    <path d="m87 29 4-3 3 4-5 2Z" fill="#f5e7bd"/>
-    <path d="m65 70-18 18 12-5 7-7 8 16-1-19Z" fill="#dcae3c"/>
-    <path d="m75 70 7 19 4-13 8 7-9-19Z" fill="#dcae3c"/>
-    <path d="m59 90-8 9 13-5 4-8Z" fill="#171c22"/>
+    <path d="M79 47 C78 38 85 29 95 27 C106 25 117 31 122 41 L135 44 126 52 115 54 C109 67 104 80 98 91 L90 112 84 91 76 108 78 84 67 70Z" fill="#344b60" stroke="#142536" strokeWidth="3" strokeLinejoin="round"/>
+    <path d="M91 46 C96 38 108 37 116 44 L112 57 102 66 89 60Z" fill="#e8e2cf"/>
+    <path d="M91 55 100 59 94 71 86 84 82 72Z" fill="#c9c4b3"/>
+    <path d="M105 57 114 53 111 68 101 83 96 75Z" fill="#e8e2cf"/>
+    <path d="M91 65 99 70 94 76 87 72Z M104 72 111 66 106 80 98 86Z" fill="#5c6670"/>
+    <path d="M118 38 C126 31 137 31 145 37 L136 42 128 42Z" fill="#344b60" stroke="#142536" strokeWidth="2"/>
+    <path d="M139 37 151 42 139 46 133 43Z" fill="#e0b64f" stroke="#8f6a2c" strokeWidth="2"/>
+    <path d="M150 42 143 48 140 42Z" fill="#253847"/>
+    <path d="M129 36 Q133 30 138 35 L134 40Z" fill="#f1d77a"/>
+    <circle cx="134" cy="37" r="2.3" fill="#101b25"/>
+    <path d="M123 43 119 51 126 48" fill="none" stroke="#c7a64c" strokeWidth="3"/>
+    <path d="M88 88 78 104 85 100 91 91 96 106 101 97 99 85Z" fill="#d4b04f" stroke="#795e32" strokeWidth="2"/>
+    <path d="M83 101 78 108 M91 100 89 110 M98 99 102 107" stroke="#d4b04f" strokeWidth="3" strokeLinecap="round"/>
   </svg>;
 }
 
@@ -238,7 +244,7 @@ export default function App() {
         <div className="game-hud"><div><small>FLIGHT SCORE</small><b>{String(total).padStart(4, '0')}</b></div><div className="question-progress">{Array.from({length: 7}, (_, i) => <i key={i} className={i < game.index ? 'done' : i === game.index ? 'current' : ''}/>)}</div><div className="timer-readout"><small>PROMPT {game.index + 1}/7 · TIME LEFT</small><b className={seconds <= 7 ? 'urgent' : ''}>00:{String(seconds).padStart(2, '0')}</b></div></div>
         <div className="timer-track" aria-label={seconds + ' seconds remaining'}><i style={{ width: timePercent + '%' }}/></div>
         <div className="flight-world">
-          <div className="world-scroll" style={{ transform: 'translateY(' + Math.round(altitude * 2.1) + 'px)' }}>
+          <div className="world-scroll" style={{ top: (-400 + altitude * 4) + '%' }}>
             <div className="altitude-layer forest-layer"/><div className="altitude-layer cloud-layer"/><div className="altitude-layer balloon-layer"/><div className="altitude-layer aircraft-layer"/><div className="altitude-layer stratosphere-layer"/><div className="altitude-layer everest-layer"/><div className="world-sun"/>
             <div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
             <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/>
@@ -246,7 +252,7 @@ export default function App() {
             <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
           </div>
           <div className="altitude-scale"><span>HIGH ALTITUDE</span><span>80,000 FT</span><span>60,000 FT</span><span>40,000 FT</span><span>20,000 FT</span><span>TAKEOFF</span></div>
-          <div className="falcon-marker" style={{ top: `calc(66% - ${altitude * 0.32}px)` }}><Falcon/></div>
+          <div className="falcon-marker" style={{ top: `calc(76% - ${altitude * 0.58}%)` }}><Falcon/></div>
           <div className="flight-caption"><b>ALTITUDE GAIN</b><span>+{total} FT</span></div>
         </div>
         <div className="prompt-panel">
@@ -262,13 +268,13 @@ export default function App() {
 
       {screen === 'reveal' && game && question && <section className="reveal-screen">
         <div className="reveal-world">
-          <div className="world-scroll" style={{ transform: 'translateY(' + Math.round(altitude * 1.5) + 'px)' }}>
+          <div className="world-scroll" style={{ top: (-400 + altitude * 4) + '%' }}>
             <div className="world-sun"/><div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
             <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/>
             <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/>
             <div className="distant-mountain mountain-one"/><div className="distant-mountain mountain-two"/>
           </div>
-          <div className="reveal-falcon" style={{ top: `calc(57% - ${altitude * 0.32}px)` }}><Falcon/></div>
+          <div className="reveal-falcon" style={{ top: `calc(76% - ${altitude * 0.58}%)` }}><Falcon/></div>
           <div className="reveal-hud"><span>ALTITUDE</span><b>{total.toLocaleString()} FT</b></div>
           <div className="reveal-card">
             <div className="reveal-bubbles">◌ ◦</div>

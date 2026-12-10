@@ -10,3 +10,33 @@ footer{width:calc(100% - 48px);max-width:1500px;height:38px;margin:auto;border-t
 @media(max-width:850px){.topbar,footer{width:calc(100% - 28px)}.top-tag{display:none}.top-meta{font-size:14px}.landing{grid-template-columns:1fr;max-width:600px}.sky-scene{min-height:280px;height:280px}.landing-copy{padding:35px 25px 50px}.landing h1{font-size:35px;margin:22px 0 12px}.mission-stats{gap:18px;margin:25px 0}.mission-stats b{font-size:25px}.bottom-coordinate{bottom:8px}.main-game{padding:6px 8px}.game-screen{padding:12px 12px 18px;min-height:calc(100vh - 100px)}.flight-world{height:35vh;min-height:220px}.question-progress{gap:3px}.question-progress i{width:18px;height:8px}.game-hud b{font-size:25px}.answer-archive{grid-template-columns:1fr}.results-screen{padding:22px 14px}.archive-answers{grid-template-columns:1fr 1fr}footer{font-size:13px}footer b{display:none}}
 @media(max-width:430px){.top-meta{display:none}.landing h1{font-size:29px}.mission-stats{gap:12px}.mission-stats small{font-size:13px}.launch-button{font-size:10px}.game-hud small{font-size:13px}.game-hud b{font-size:22px}.question-progress i{width:13px}.prompt-panel h2{font-size:24px}.accepted-strip{display:block}.accepted-strip>div{margin-top:6px}.archive-answers{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+/* Falcon flight polish: a clear bird silhouette, animated wings, and a skyward climb. */
+.falcon{overflow:visible;shape-rendering:crispEdges}
+.falcon-left-wing{transform-box:fill-box;transform-origin:88% 86%;animation:falconWingLeft .62s steps(3,end) infinite alternate}
+.falcon-right-wing{transform-box:fill-box;transform-origin:12% 86%;animation:falconWingRight .62s steps(3,end) infinite alternate}
+.falcon-marker{left:calc(50% - 82px);z-index:3;filter:drop-shadow(4px 5px 0 #e7b83f) drop-shadow(0 0 14px #fff0a566)}
+.falcon-marker svg{width:164px;height:144px}
+.flight-world{background:linear-gradient(180deg,#263e64 0%,#527b9b 32%,#a9c4c6 67%,#e3d6ae 100%);border-color:#6c795f}
+.flight-world:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 76% 18%,#ffe6a6 0 4%,transparent 4.5%),linear-gradient(180deg,transparent 0 70%,#d5c99b55 100%);pointer-events:none}
+.flight-world:after{opacity:.45}
+.world-sun{background:#ffe3a0;box-shadow:0 0 0 12px #ffe3a022,0 0 55px #ffe3a077}
+.world-cloud{background:#f4f0dc;box-shadow:12px -8px #f4f0dc,25px -8px #f4f0dc,38px 0 #f4f0dc,51px 0 #f4f0dc,64px -7px #f4f0dc}
+.cloud-a{animation:cloudDrift 18s linear infinite}
+.cloud-b{animation:cloudDrift 24s linear infinite reverse}
+.cloud-c{animation:cloudDrift 21s linear infinite}
+.flight-track{left:50%;border-color:#fff9}
+.altitude-scale{color:#263b45;text-shadow:0 1px #ffffff55}
+.groundline{height:14px;background:linear-gradient(180deg,#b7a16a,#52634d);border-top:2px solid #f1d58b}
+.flight-caption{color:#1e3440;background:#f4edcfaa;padding:5px 10px;border:1px solid #596d62}
+.flight-caption span{color:#172b37}
+.flight-stars{color:#fff2c5}
+.hero-falcon{width:180px;height:158px;filter:drop-shadow(5px 6px 0 #d5a832);animation:falconAscent 2.3s ease-in-out infinite}
+.result-bird{width:92px;height:82px;filter:drop-shadow(3px 4px 0 #d5a832)}
+@keyframes falconWingLeft{from{transform:rotate(-10deg)}to{transform:rotate(18deg)}}
+@keyframes falconWingRight{from{transform:rotate(10deg)}to{transform:rotate(-18deg)}}
+@keyframes falconAscent{0%,100%{transform:translateY(8px) rotate(-4deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+@keyframes cloudDrift{from{translate:-30px 0}to{translate:80px 0}}
+@media(max-width:850px){.falcon-marker{left:calc(50% - 62px)}.falcon-marker svg{width:124px;height:110px}.hero-falcon{width:120px;height:105px}}
+@media(prefers-reduced-motion:reduce){.falcon-left-wing,.falcon-right-wing,.cloud-a,.cloud-b,.cloud-c{animation:none!important}}

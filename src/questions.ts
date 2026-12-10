@@ -147,10 +147,11 @@ const runOneDeepCuts: Record<string, string[]> = {
 for (const question of bank) {
   const extras = runOneDeepCuts[question.id] ?? [];
   for (const answer of extras) question.answers.push({ answer, points: 85, tier: 'DEEP CUT' });
-  question.answers = question.answers.map(item => ({
-    ...item,
-    tier: item.points === 10 ? 'PLANKTON' : item.points === 30 ? 'SCHOOLER' : item.points === 60 ? 'RARE' : item.points === 85 ? 'DEEP CUT' : 'ONE IN A POOLESVILLION'
-  }));
+  question.answers = question.answers.map((item, index) => {
+    if (item.points === 100) return { ...item, tier: 'ONE IN A POOLESVILLION' };
+    if (index < 6) return { ...item, tier: item.points === 10 ? 'PLANKTON' : item.points === 30 ? 'SCHOOLER' : 'RARE' };
+    return { ...item, points: 85, tier: 'DEEP CUT' };
+  });
 }
 
 const makeTestQuestion = (id: string, category: string, prompt: string, familiar: string[], deepCuts: string[], gem: string): Question => ({

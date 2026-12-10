@@ -40,3 +40,8 @@ footer{width:calc(100% - 48px);max-width:1500px;height:38px;margin:auto;border-t
 @keyframes cloudDrift{from{translate:-30px 0}to{translate:80px 0}}
 @media(max-width:850px){.falcon-marker{left:calc(50% - 62px)}.falcon-marker svg{width:124px;height:110px}.hero-falcon{width:120px;height:105px}}
 @media(prefers-reduced-motion:reduce){.falcon-left-wing,.falcon-right-wing,.cloud-a,.cloud-b,.cloud-c{animation:none!important}}
+
+.run-switch{display:flex;align-items:center;justify-content:center;gap:8px;margin:24px 0 4px;font:16px 'VT323';letter-spacing:2px;color:#a99b76}
+.run-switch button{border:1px solid #75613a;background:#111720;color:#c7b989;padding:8px 18px;font:18px 'VT323';letter-spacing:2px}
+.run-switch button.selected{background:#e6b83f;color:#111;border-color:#ffe18a;box-shadow:0 0 12px #e6b83f55}
+.landing-copy .mission-stats{margin-top:24px}

@@ -269,6 +269,7 @@ export default function App() {
       {screen === 'reveal' && game && question && <section className="reveal-screen">
         <div className="reveal-world">
           <div className="world-scroll" style={{ top: (-400 + altitude * 4) + '%' }}>
+            <div className="altitude-layer forest-layer"/><div className="altitude-layer cloud-layer"/><div className="altitude-layer balloon-layer"/><div className="altitude-layer aircraft-layer"/><div className="altitude-layer stratosphere-layer"/><div className="altitude-layer everest-layer"/>
             <div className="world-sun"/><div className="world-cloud cloud-a"/><div className="world-cloud cloud-b"/><div className="world-cloud cloud-c"/>
             <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/>
             <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/>

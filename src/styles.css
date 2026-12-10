@@ -218,3 +218,69 @@ footer{width:calc(100% - 48px);max-width:1500px;height:38px;margin:auto;border-t
 .reveal-card{z-index:10}
 @media(max-width:700px){.falcon-marker,.reveal-falcon{width:145px;height:104px;margin-left:-72px}.world-scroll .pixel-plane{width:80px;height:35px}.world-scroll .pixel-balloon{width:42px;height:60px}}
 @media(prefers-reduced-motion:reduce){.falcon-wings,.falcon-marker,.reveal-falcon{animation:none!important}}
+
+
+/* Final calibrated world: five viewport-sized altitude zones in one tall scene. */
+.flight-world,.reveal-world{background:#17213c!important;overflow:hidden!important}
+.world-scroll{height:500%!important;inset:auto!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;position:absolute!important;top:-400%;background:
+ linear-gradient(180deg,
+  #171b4d 0%,#34356e 8%,#756ba1 13%,#d18db0 18%,
+  #6aa9d3 25%,#36a9df 37%,#76d5ed 45%,
+  #a5e4e7 53%,#68c6d6 61%,#a4d8d7 69%,
+  #d5e5d2 78%,#668e64 88%,#193e2e 100%)!important;
+ transition:top 1.2s cubic-bezier(.18,.72,.2,1)!important;
+}
+.world-scroll .altitude-layer{position:absolute!important;left:0!important;width:100%!important;pointer-events:none}
+.world-scroll .everest-layer{top:0!important;height:20%!important;background:
+ linear-gradient(180deg,#191b4b 0%,#42477b 40%,#b07da5 72%,#d9a7bd 100%)!important;
+ clip-path:none!important;opacity:1!important}
+.world-scroll .everest-layer:before{content:'';position:absolute;inset:22% -2% 0;background:#52628d;clip-path:polygon(0 100%,0 63%,12% 31%,20% 50%,31% 12%,40% 47%,50% 0,60% 38%,70% 16%,80% 52%,90% 20%,100% 55%,100% 100%)}
+.world-scroll .everest-layer:after{content:'';position:absolute;inset:20% -2% 0;background:#e8e9e2;clip-path:polygon(0 100%,12% 31%,20% 50%,31% 12%,40% 47%,50% 0,60% 38%,70% 16%,80% 52%,90% 20%,100% 55%,100% 100%,90% 44%,80% 73%,70% 37%,60% 60%,50% 26%,40% 69%,31% 35%,20% 70%,12% 50%,0 80%);opacity:.98}
+.world-scroll .stratosphere-layer{top:20%!important;height:20%!important;background:
+ radial-gradient(ellipse at 12% 70%,#d7e6f3 0 9%,transparent 10%),
+ radial-gradient(ellipse at 72% 46%,#d4e7f0 0 12%,transparent 13%),
+ linear-gradient(180deg,#d5a9c5 0%,#86b4db 45%,#4e9acb 100%)!important}
+.world-scroll .aircraft-layer{top:40%!important;height:20%!important;background:
+ radial-gradient(ellipse at 12% 68%,#d7f0f0 0 8%,transparent 9%),
+ radial-gradient(ellipse at 86% 30%,#d7f0f0 0 10%,transparent 11%),
+ linear-gradient(180deg,#55b8e2 0%,#38a9dd 50%,#9de0e8 100%)!important;opacity:1!important}
+.world-scroll .balloon-layer{top:60%!important;height:20%!important;background:
+ radial-gradient(ellipse at 14% 65%,#f3f7ee 0 11%,transparent 12%),
+ radial-gradient(ellipse at 88% 72%,#f3f7ee 0 12%,transparent 13%),
+ linear-gradient(180deg,#65c9e5 0%,#8bd9e7 58%,#d4e9df 100%)!important;opacity:1!important}
+.world-scroll .cloud-layer{top:70%!important;height:18%!important;background:
+ radial-gradient(ellipse at 7% 78%,#f4f6e9 0 12%,transparent 13%),
+ radial-gradient(ellipse at 20% 69%,#fff 0 16%,transparent 17%),
+ radial-gradient(ellipse at 43% 84%,#f7f7ee 0 13%,transparent 14%),
+ radial-gradient(ellipse at 67% 70%,#fff 0 18%,transparent 19%),
+ radial-gradient(ellipse at 91% 80%,#f5f6ed 0 13%,transparent 14%)!important;opacity:1!important}
+.world-scroll .forest-layer{top:80%!important;height:20%!important;background:
+ linear-gradient(180deg,#b8d6c4 0%,#79ad79 23%,#315d3d 45%,#142f25 100%)!important;clip-path:none!important}
+.world-scroll .forest-layer:before{content:'';position:absolute;left:-2%;right:-2%;top:0;height:100%;background:
+ linear-gradient(180deg,transparent 0 18%,#315f3d 18% 100%),
+ repeating-linear-gradient(90deg,transparent 0 5%,#254b34 5% 6%,transparent 6% 9%);
+ clip-path:polygon(0 45%,4% 25%,8% 39%,12% 8%,17% 36%,22% 12%,27% 42%,32% 15%,37% 38%,42% 4%,47% 35%,52% 14%,57% 40%,62% 7%,67% 36%,72% 12%,77% 43%,82% 9%,87% 37%,92% 15%,97% 40%,100% 24%,100% 100%,0 100%)}
+.world-scroll .forest-layer:after{content:'';position:absolute;left:0;right:0;bottom:0;height:48%;background:
+ repeating-linear-gradient(90deg,transparent 0 6%,#593f2e 6% 7.2%,transparent 7.2% 13%),
+ linear-gradient(180deg,transparent,#183528 75%);opacity:.98}
+.world-scroll .world-sun{display:none!important}
+.world-scroll .world-cloud{background:#f4f6ed!important;box-shadow:14px -9px #f4f6ed,28px -9px #f4f6ed,42px 0 #f4f6ed,56px 0 #f4f6ed!important}
+.world-scroll .cloud-a{top:68%!important;left:8%!important}.world-scroll .cloud-b{top:74%!important;right:12%!important}.world-scroll .cloud-c{top:82%!important;left:53%!important}
+.world-scroll .pixel-plane{top:46%!important;width:105px!important;height:46px!important}
+.world-scroll .plane-one{left:70%!important}.world-scroll .plane-two{top:51%!important;left:12%!important}
+.world-scroll .pixel-balloon{top:64%!important;width:58px!important;height:82px!important}
+.world-scroll .balloon-one{left:22%!important}.world-scroll .balloon-two{left:76%!important;top:69%!important}
+.world-scroll .distant-mountain{top:2%!important;bottom:auto!important;height:17%!important;width:60%!important;background:#53648b!important}
+.world-scroll .mountain-one{left:-7%!important}.world-scroll .mountain-two{right:-9%!important;height:14%!important;background:#b7c6d4!important}
+.falcon-marker,.reveal-falcon{left:50%!important;z-index:12!important;filter:drop-shadow(0 5px 0 #d5a12e) drop-shadow(0 10px 10px #10172266)!important}
+.falcon-marker{top:62%;width:180px;height:120px;margin-left:-90px;transition:top 1.2s cubic-bezier(.18,.72,.2,1)!important}
+.reveal-falcon{width:180px;height:120px;margin-left:-90px}
+.falcon-marker svg,.reveal-falcon svg{width:100%!important;height:100%!important}
+.falcon{overflow:visible;filter:drop-shadow(0 2px 2px #0008)}
+.falcon-wings{transform-box:fill-box;transform-origin:50% 55%;animation:falconWingSweep .7s ease-in-out infinite alternate}
+.altitude-scale{top:12px!important;bottom:14px!important;display:flex!important;flex-direction:column;justify-content:space-between;color:#f6e8c2!important;text-shadow:0 2px 4px #18213e,0 0 8px #18213e!important;z-index:13!important}
+.flight-caption{z-index:13!important;background:#111a2bdc!important;border:1px solid #d5a12e!important;color:#f2d47c!important}
+.flight-caption span{color:#fff0c0!important}
+.reveal-hud{border-left-color:#d5a12e!important}
+.reveal-hud b{color:#f0c65b!important}
+@media(max-width:700px){.falcon-marker,.reveal-falcon{width:142px;height:96px;margin-left:-71px}.world-scroll .pixel-plane{width:78px!important;height:34px!important}.world-scroll .pixel-balloon{width:42px!important;height:60px!important}}

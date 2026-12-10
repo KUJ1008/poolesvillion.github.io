@@ -30,17 +30,19 @@ const erf = (x: number) => {
 };
 const estimatedPercentile = (score: number) => Math.max(0, Math.min(99, Math.round(50 * (1 + erf((score - 280) / (160 * Math.SQRT2))))));
 const editDistance = (a: string, b: string) => {
-  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  const rows = Array.from({ length: a.length + 1 }, () => Array<number>(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) rows[i][0] = i;
+  for (let j = 0; j <= b.length; j++) rows[0][j] = j;
   for (let i = 1; i <= a.length; i++) {
-    let diagonal = row[0];
-    row[0] = i;
     for (let j = 1; j <= b.length; j++) {
-      const old = row[j];
-      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (a[i - 1] === b[j - 1] ? 0 : 1));
-      diagonal = old;
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+      }
     }
   }
-  return row[b.length];
+  return rows[a.length][b.length];
 };
 const readGame = (date: string, run: 1 | 2): Game | null => {
   try {
@@ -168,11 +170,13 @@ export default function App() {
 
   const start = () => {
     const saved = readGame(date, selectedRun);
-    if (saved?.done) { setGame(saved); setScreen('results'); return; }
-    if (saved) { setGame(saved); setScreen(saved.revealed ? 'reveal' : 'play'); return; }
+    if (saved && !saved.done) { setGame(saved); setScreen(saved.revealed ? 'reveal' : 'play'); return; }
     const selected = dailyQuestions(date, selectedRun);
     const next: Game = { date, run: selectedRun, ids: selected.map(q => q.id), index: 0, attempts: [], deadline: Date.now() + ROUND_SECONDS * 1000, done: false };
     save(next);
+    setAnswer('');
+    setNotice('');
+    setPendingCorrection(null);
     setScreen('play');
   };
 
@@ -191,7 +195,7 @@ export default function App() {
     let match = choices.find(choice => normalize(choice.alias) === normalized);
     if (!match && normalized.length >= 4) {
       const ranked = choices.map(choice => ({ ...choice, distance: editDistance(normalized, normalize(choice.alias)) })).sort((a, b) => a.distance - b.distance);
-      const limit = normalized.length >= 9 ? 2 : 1;
+      const limit = normalized.length >= 12 ? 3 : normalized.length >= 7 ? 2 : 1;
       if (ranked[0] && ranked[0].distance <= limit && (!ranked[1] || ranked[1].distance > ranked[0].distance)) {
         setPendingCorrection(ranked[0].item.answer);
         setNotice('DID YOU MEAN “' + ranked[0].item.answer.toUpperCase() + '”? PRESS ENTER TO ACCEPT OR KEEP TYPING.');
@@ -236,7 +240,7 @@ export default function App() {
         <div className="sky-scene home-scene"><div className="sun-disc"/><div className="cloud cloud-one"/><div className="cloud cloud-two"/><div className="cloud cloud-three"/><div className="distant-ridge"/><div className="launch-tower"><span/></div><Falcon className="hero-falcon"/><div className="scene-label">Poolesville, Maryland <span>39.14° N / 77.42° W</span></div></div>
         <div className="landing-copy"><div className="eyebrow">THE Poolesville Daily Challenge</div><h1>POOLES<br/><span>VILLION.</span></h1><p className="tagline">Think rare. Fly higher.</p><p className="intro">Seven open-ended prompts. Twenty-five seconds per prompt.<br/>Try as many answers as you like. Your first valid answer earns the points.</p>
           <div className="run-switch"><span>TEST FLIGHT</span><button className={selectedRun === 1 ? 'selected' : ''} onClick={() => { setSelectedRun(1); setGame(readGame(date, 1)); setScreen('home'); }}>RUN 1</button><button className={selectedRun === 2 ? 'selected' : ''} onClick={() => { setSelectedRun(2); setGame(readGame(date, 2)); setScreen('home'); }}>RUN 2</button></div><div className="mission-stats"><div><b>07</b><small>PROMPTS</small></div><i/><div><b>25<span>s</span></b><small>PER PROMPT</small></div><i/><div><b>∞</b><small>TRIES / PROMPT</small></div></div>
-          <button className="launch-button" onClick={start}><span>▲</span> {readGame(date, selectedRun) ? readGame(date, selectedRun)!.done ? 'VIEW FLIGHT LOG' : 'RESUME FLIGHT' : 'BEGIN FLIGHT'} <span>▲</span></button>
+          <button className="launch-button" onClick={start}><span>▲</span> {readGame(date, selectedRun) ? readGame(date, selectedRun)!.done ? 'REPLAY FLIGHT' : 'RESUME FLIGHT' : 'BEGIN FLIGHT'} <span>▲</span></button>
           <div className="rarity-guide"><span>THE RARER THE ANSWER, THE HIGHER YOU FLY</span><div><b>FIRST FLIGHT <i>+10</i></b><b>WINGED <i>+30</i></b><b>HIGH SOARER <i>+60</i></b><b>STRATOSPHERE <i>+85</i></b><b>ONE IN A POOLESVILLION <i>+100</i></b></div></div><div className="howto"><span>▼</span> HOW TO PLAY <p>Seven prompts. Unlimited attempts for 25 seconds. Misses score zero; your first valid answer reveals its flight tier and points.</p></div>
         </div><div className="bottom-coordinate">ONE DAILY FLIGHT <span>·</span> NEW CHALLENGE AT MIDNIGHT ET</div>
       </section>}

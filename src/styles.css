@@ -45,3 +45,11 @@ footer{width:calc(100% - 48px);max-width:1500px;height:38px;margin:auto;border-t
 .run-switch button{border:1px solid #75613a;background:#111720;color:#c7b989;padding:8px 18px;font:18px 'VT323';letter-spacing:2px}
 .run-switch button.selected{background:#e6b83f;color:#111;border-color:#ffe18a;box-shadow:0 0 12px #e6b83f55}
 .landing-copy .mission-stats{margin-top:24px}
+
+.rarity-guide{margin:22px 0 0;text-align:left;border-top:1px solid #51452e;border-bottom:1px solid #51452e;padding:13px 0}
+.rarity-guide>span{display:block;text-align:center;font:15px 'VT323';letter-spacing:2px;color:#c5ad70;margin-bottom:10px}
+.rarity-guide>div{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.rarity-guide b{font:13px 'VT323';font-weight:400;letter-spacing:.5px;background:#171e27;border:1px solid #51452e;color:#d7cfb7;padding:6px 8px}
+.rarity-guide i{font-style:normal;color:#f0c85c;margin-left:4px}
+.results-screen .share-button+.share-button{margin-top:8px}
+@media(max-width:850px){.rarity-guide b{font-size:12px}}

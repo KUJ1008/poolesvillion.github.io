@@ -3,7 +3,7 @@ import { ArrowRight, Copy } from 'lucide-react';
 import { bank, testRunTwo, type Question } from './questions';
 
 type Attempt = { value: string; accepted: string; points: number; tier: string; corrected: boolean; questionIndex: number };
-type Game = { date: string; run: 1 | 2; ids: string[]; index: number; attempts: Attempt[]; deadline: number; done: boolean };
+type Game = { date: string; run: 1 | 2; ids: string[]; index: number; attempts: Attempt[]; deadline: number; done: boolean; revealed?: boolean };
 type Screen = 'home' | 'play' | 'results';
 const storageKey = 'poolesvillion.test.v5';
 const ROUND_SECONDS = 25;
@@ -100,6 +100,8 @@ export default function App() {
   const revealTimeout = () => {
     if (!game || game.done || screen !== 'play') return;
     setAnswer('');
+    const timedOut = { ...game, revealed: true };
+    save(timedOut);
     setNotice('TIME EXPIRED — NO ANSWER SUBMITTED');
     setScreen('reveal');
   };
@@ -113,7 +115,7 @@ export default function App() {
       setScreen('results');
       return;
     }
-    const next: Game = { ...game, index: nextIndex, deadline: Date.now() + ROUND_SECONDS * 1000 };
+    const next: Game = { ...game, index: nextIndex, deadline: Date.now() + ROUND_SECONDS * 1000, revealed: false };
     save(next);
     setAnswer('');
     setNotice('');
@@ -127,7 +129,7 @@ export default function App() {
   const start = () => {
     const saved = readGame(date, selectedRun);
     if (saved?.done) { setGame(saved); setScreen('results'); return; }
-    if (saved) { setGame(saved); setScreen('play'); return; }
+    if (saved) { setGame(saved); setScreen(saved.revealed ? 'reveal' : 'play'); return; }
     const selected = dailyQuestions(date, selectedRun);
     const next: Game = { date, run: selectedRun, ids: selected.map(q => q.id), index: 0, attempts: [], deadline: Date.now() + ROUND_SECONDS * 1000, done: false };
     save(next);
@@ -151,16 +153,20 @@ export default function App() {
       }
     }
     if (!match) {
-      setNotice('NOT FOUND — TRY ANOTHER ANSWER');
+      save({ ...game, revealed: true });
+      setNotice('NOT FOUND — ANSWER NOT IN THE DATABASE');
+      setScreen('reveal');
       return;
     }
     const canonical = match.item.answer;
     if (answeredIds.has(canonical)) {
-      setNotice('ALREADY FOUND — TRY A DIFFERENT ANSWER');
+      save({ ...game, revealed: true });
+      setNotice('ALREADY FOUND — DUPLICATE ANSWER');
+      setScreen('reveal');
       return;
     }
     const nextAttempt: Attempt = { value: raw, accepted: canonical, points: match.item.points, tier: match.item.tier, corrected, questionIndex: game.index };
-    save({ ...game, attempts: [...game.attempts, nextAttempt] });
+    save({ ...game, attempts: [...game.attempts, nextAttempt], revealed: true });
     setAnswer('');
     setNotice(corrected ? 'AUTO-CORRECTED: ' + canonical.toUpperCase() : 'ANSWER LOCKED: ' + canonical.toUpperCase());
     setScreen('reveal');
@@ -227,10 +233,10 @@ export default function App() {
           <div className="reveal-hud"><span>ALTITUDE</span><b>{total.toLocaleString()} FT</b></div>
           <div className="reveal-card">
             <div className="reveal-bubbles">◌ ◦</div>
-            <div className="reveal-tier">{currentAccepted[0]?.tier ?? 'TIME EXPIRED'}</div>
-            <h2>{currentAccepted[0]?.accepted ?? 'NO ANSWER'}</h2>
+            <div className="reveal-tier">{currentAccepted[0]?.tier ?? (notice.startsWith('NOT FOUND') ? 'NOT FOUND' : notice.startsWith('ALREADY') ? 'ALREADY FOUND' : 'TIME EXPIRED')}</div>
+            <h2>{currentAccepted[0]?.accepted ?? (notice.startsWith('NOT FOUND') ? 'ANSWER NOT RECOGNIZED' : notice.startsWith('ALREADY') ? 'DUPLICATE ANSWER' : 'NO ANSWER')}</h2>
             <div className="reveal-points">{currentAccepted[0] ? '+' + currentAccepted[0].points + ' PTS' : '0 PTS'} <span>·</span> {currentAccepted[0] ? 'CLIMB ' + currentAccepted[0].points + ' FT' : 'NO ALTITUDE GAIN'}</div>
-            <p>{currentAccepted[0] ? 'Your answer has been recorded.' : 'The window closed before an answer was submitted.'}</p>
+            <p>{currentAccepted[0] ? 'Your answer has been recorded.' : notice.startsWith('NOT FOUND') ? 'That answer was not in the accepted answer bank.' : notice.startsWith('ALREADY') ? 'That answer was already used in this flight.' : 'The window closed before an answer was submitted.'}</p>
           </div>
         </div>
         <div className="reveal-footer"><div><small>TOTAL FLIGHT SCORE</small><b>{total} <span>PTS</span></b></div><div><small>PROMPT</small><b>{game.index + 1} / 7</b></div><button className="launch-button" onClick={nextQuestion}>{game.index === 6 ? 'VIEW FLIGHT RESULTS' : 'NEXT PROMPT'} <span>▲</span></button></div>

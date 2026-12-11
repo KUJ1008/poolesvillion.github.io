@@ -236,7 +236,7 @@ export default function App() {
         <div className="flight-world">
           <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}><img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" /></div>
           <div className="altitude-scale"><span>7,000 FT · SUMMIT</span><span>5,000 FT</span><span>3,000 FT</span><span>1,000 FT</span><span>TAKEOFF · 0 FT</span></div>
-          <div className="falcon-marker" style={{ top: `calc(49% + ${altitude * 0.12}%)` }}><Falcon/></div>
+          <div className="falcon-marker" style={{ top: `calc(49% - ${altitude * 0.12}%)` }}><Falcon/></div>
           <div className="flight-caption"><b>ALTITUDE GAIN</b><span>{altitudeFeet.toLocaleString()} FT</span></div>
         </div>
         <div className="prompt-panel">
@@ -252,8 +252,8 @@ export default function App() {
 
       {screen === 'reveal' && game && question && <section className="reveal-screen">
         <div className="reveal-world">
-          <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}><img className="world-panorama" src="/poolesvillion.github.io/flight-world.webp" alt="" /></div>
-          <div className="reveal-falcon" style={{ top: `calc(62% - ${altitude * 0.44}%)` }}><Falcon/></div>
+          <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}><img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" /></div>
+          <div className="reveal-falcon" style={{ top: `calc(57% - ${altitude * 0.20}%)` }}><Falcon/></div>
           <div className="reveal-hud"><span>ALTITUDE</span><b>{altitudeFeet.toLocaleString()} FT</b></div>
           <div className="reveal-card">
             <div className="reveal-bubbles">◌ ◦</div>

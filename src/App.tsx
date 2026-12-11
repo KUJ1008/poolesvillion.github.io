@@ -260,7 +260,15 @@ export default function App() {
 
       {screen === 'reveal' && game && question && <section className="reveal-screen">
         <div className="reveal-world">
-          <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}><img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" /></div>
+          <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}>
+            <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
+            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
+            <PixelBalloon className="balloon-one" />
+            <PixelBalloon className="balloon-two" />
+            <PixelBalloon className="balloon-three" />
+            <PixelPlane className="plane-one" />
+            <PixelPlane className="plane-two" />
+          </div>
           <div className="reveal-falcon" style={{ top: `calc(68% - ${altitude * 0.42}%)` }}><Falcon/></div>
           <div className="reveal-hud"><span>ALTITUDE</span><b>{altitudeFeet.toLocaleString()} FT</b></div>
           <div className="reveal-card">

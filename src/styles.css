@@ -308,3 +308,14 @@ footer{width:calc(100% - 48px);max-width:1500px;height:38px;margin:auto;border-t
 .hero-falcon .falcon-sprite{width:100%;height:100%;object-fit:contain}
 @keyframes falconBank{from{transform:translateY(2px) rotate(-2deg) scaleY(.96)}to{transform:translateY(-5px) rotate(2deg) scaleY(1.03)}}
 @media(max-width:700px){.falcon-marker,.reveal-falcon{width:138px!important;height:108px!important;margin-left:-69px!important}}
+
+/* Natural-size falcon sprite and atmospheric integration with the panorama. */
+.falcon-sprite{width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:pixelated;filter:drop-shadow(0 3px 3px #07182788) drop-shadow(0 0 7px #d9aa3b44);opacity:.96;mix-blend-mode:normal}
+.falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite{animation:falconGlide 1.25s ease-in-out infinite alternate}
+.brand-crest .falcon-sprite{filter:none;opacity:1}
+.hero-falcon .falcon-sprite,.result-bird .falcon-sprite{filter:drop-shadow(0 3px 3px #07182788)}
+@keyframes falconGlide{0%{transform:translateY(2px) rotate(-2deg) scale(.99)}100%{transform:translateY(-5px) rotate(2deg) scale(1.015)}}
+/* Portrait panorama: retain intrinsic ratio; crop side edges rather than stretch. */
+.world-scroll{overflow:hidden!important}
+.world-panorama{width:auto!important;height:100%!important;max-width:none!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;object-fit:contain!important;object-position:center!important}
+.flight-world,.reveal-world{background:#1769a8!important}

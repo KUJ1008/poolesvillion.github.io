@@ -234,13 +234,9 @@ export default function App() {
         <div className="game-hud"><div><small>FLIGHT SCORE</small><b>{String(total).padStart(4, '0')}</b></div><div className="question-progress">{Array.from({length: 7}, (_, i) => <i key={i} className={i < game.index ? 'done' : i === game.index ? 'current' : ''}/>)}</div><div className="timer-readout"><small>PROMPT {game.index + 1}/7 · TIME LEFT</small><b className={seconds <= 7 ? 'urgent' : ''}>00:{String(seconds).padStart(2, '0')}</b></div></div>
         <div className="timer-track" aria-label={seconds + ' seconds remaining'}><i style={{ width: timePercent + '%' }}/></div>
         <div className="flight-world">
-          <div className="world-scroll" style={{ transform: `translateY(${-70 + altitude * 0.7}%)` }}>
-            <div className="altitude-layer everest-layer"></div>
-            <div className="altitude-layer stratosphere-layer"></div>
-            <div className="altitude-layer aircraft-layer"></div>
-            <div className="altitude-layer balloon-layer"></div>
-            <div className="altitude-layer cloud-layer"></div>
-            <div className="altitude-layer forest-layer"></div>
+          <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}>
+            <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
+            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
             <PixelBalloon className="balloon-one" />
             <PixelBalloon className="balloon-two" />
             <PixelBalloon className="balloon-three" />
@@ -248,8 +244,8 @@ export default function App() {
             <PixelPlane className="plane-two" />
           </div>
           <div className="altitude-scale"><span>7,000 FT · SUMMIT</span><span>5,000 FT</span><span>3,000 FT</span><span>1,000 FT</span><span>TAKEOFF · 0 FT</span></div>
-          <div className="falcon-marker" style={{ top: `calc(72% - ${altitude * 0.55}%)` }}><Falcon/></div>
-          <div className="flight-caption"><b>ALTITUDE</b><span>{altitudeFeet.toLocaleString()} FT</span></div>
+          <div className="falcon-marker" style={{ top: `calc(68% - ${altitude * 0.42}%)` }}><Falcon/></div>
+          <div className="flight-caption"><b>ALTITUDE GAIN</b><span>{altitudeFeet.toLocaleString()} FT</span></div>
         </div>
         <div className="prompt-panel">
           <div className="prompt-kicker">PROMPT {game.index + 1} OF 7 <span>·</span> {question.category}</div>
@@ -264,20 +260,16 @@ export default function App() {
 
       {screen === 'reveal' && game && question && <section className="reveal-screen">
         <div className="reveal-world">
-          <div className="world-scroll" style={{ transform: `translateY(${-70 + altitude * 0.7}%)` }}>
-            <div className="altitude-layer everest-layer"></div>
-            <div className="altitude-layer stratosphere-layer"></div>
-            <div className="altitude-layer aircraft-layer"></div>
-            <div className="altitude-layer balloon-layer"></div>
-            <div className="altitude-layer cloud-layer"></div>
-            <div className="altitude-layer forest-layer"></div>
+          <div className="world-scroll" style={{ transform: `translateY(${-80 + altitude * 0.8}%)` }}>
+            <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
+            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
             <PixelBalloon className="balloon-one" />
             <PixelBalloon className="balloon-two" />
             <PixelBalloon className="balloon-three" />
             <PixelPlane className="plane-one" />
             <PixelPlane className="plane-two" />
           </div>
-          <div className="reveal-falcon" style={{ top: `calc(72% - ${altitude * 0.55}%)` }}><Falcon/></div>
+          <div className="reveal-falcon" style={{ top: `calc(68% - ${altitude * 0.42}%)` }}><Falcon/></div>
           <div className="reveal-hud"><span>ALTITUDE</span><b>{altitudeFeet.toLocaleString()} FT</b></div>
           <div className="reveal-card">
             <div className="reveal-bubbles">◌ ◦</div>

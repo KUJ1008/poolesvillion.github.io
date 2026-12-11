@@ -319,3 +319,94 @@ footer{width:calc(100% - 48px);max-width:1500px;height:38px;margin:auto;border-t
 .world-scroll{overflow:hidden!important}
 .world-panorama{width:auto!important;height:100%!important;max-width:none!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;object-fit:contain!important;object-position:center!important}
 .flight-world,.reveal-world{background:#1769a8!important}
+
+
+/* Cinematic flight-world pass: preserve the art, add depth, and animate actors in-world. */
+.flight-world,.reveal-world{
+  background:#0b2861!important;
+  border:1px solid #6f9fcb!important;
+  box-shadow:inset 0 0 55px #061b3c99,0 14px 38px #020b1b99!important;
+}
+.world-scroll{overflow:visible!important}
+.world-scroll>*:not(.world-panorama){display:block!important}
+.world-panorama{
+  z-index:0!important;
+  width:auto!important;height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  image-rendering:pixelated!important;
+}
+.forest-canopy-wind{
+  position:absolute!important;left:50%!important;top:0!important;
+  width:auto!important;height:100%!important;max-width:none!important;
+  transform:translateX(-50%)!important;
+  object-fit:contain!important;object-position:center!important;
+  clip-path:inset(76% 0 0 0)!important;
+  z-index:1!important;pointer-events:none!important;
+  opacity:.96!important;
+  animation:canopySway 4.8s ease-in-out infinite alternate!important;
+  transform-origin:50% 100%!important;
+}
+.pixel-balloon{
+  z-index:3!important;
+  filter:drop-shadow(0 5px 7px #10284b66)!important;
+  animation:balloonDrift 19s ease-in-out infinite!important;
+  will-change:translate;
+}
+.pixel-balloon.balloon-one{top:65%!important;left:18%!important;width:66px!important;height:94px!important}
+.pixel-balloon.balloon-two{top:70%!important;left:74%!important;width:48px!important;height:68px!important;animation-duration:24s!important;animation-delay:-8s!important}
+.pixel-balloon.balloon-three{top:61%!important;left:48%!important;width:39px!important;height:56px!important;animation-duration:27s!important;animation-delay:-15s!important}
+.pixel-plane{
+  z-index:4!important;
+  filter:drop-shadow(0 3px 4px #061b3c77)!important;
+  will-change:translate;
+}
+.pixel-plane.plane-one{top:37%!important;left:66%!important;animation:planeCruise 26s linear infinite!important}
+.pixel-plane.plane-two{top:45%!important;left:12%!important;animation:planeCruiseReverse 34s linear infinite!important}
+.falcon-marker,.reveal-falcon{
+  z-index:10!important;
+  filter:drop-shadow(0 8px 7px #06172b99) drop-shadow(0 0 15px #e4b94a33)!important;
+}
+.falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite{
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  opacity:.98!important;
+  filter:drop-shadow(0 3px 2px #071a2d99) drop-shadow(0 0 6px #f2c65a44)!important;
+  animation:falconSoar 1.35s ease-in-out infinite alternate!important;
+}
+.falcon-marker:before,.reveal-falcon:before{
+  content:'';position:absolute;z-index:-1;inset:17% 12%;
+  background:radial-gradient(ellipse,#f4c75b24 0%,#78c8f222 40%,transparent 72%);
+  filter:blur(12px);pointer-events:none;
+}
+.flight-world:before,.reveal-world:before{
+  content:'';position:absolute;inset:0;z-index:7;pointer-events:none;
+  background:linear-gradient(180deg,#07174422 0%,transparent 22%,transparent 70%,#092d3b22 100%);
+}
+.flight-world:after,.reveal-world:after{
+  content:'';position:absolute;inset:0;z-index:8;pointer-events:none;
+  box-shadow:inset 0 0 70px #07162f66;
+  background:linear-gradient(90deg,#07162f22,transparent 13%,transparent 87%,#07162f22);
+}
+@keyframes canopySway{
+  0%{transform:translateX(calc(-50% - 2px)) skewX(-.12deg)}
+  100%{transform:translateX(calc(-50% + 2px)) skewX(.12deg)}
+}
+@keyframes balloonDrift{
+  0%,100%{translate:0 0}
+  25%{translate:15px -12px}
+  50%{translate:28px -24px}
+  75%{translate:7px -9px}
+}
+@keyframes falconSoar{
+  from{transform:translateY(3px) rotate(-1.5deg) scale(.99)}
+  to{transform:translateY(-5px) rotate(1.5deg) scale(1.015)}
+}
+@media(max-width:700px){
+  .pixel-balloon.balloon-one{width:48px!important;height:68px!important}
+  .pixel-balloon.balloon-two{width:36px!important;height:51px!important}
+  .pixel-balloon.balloon-three{width:30px!important;height:43px!important}
+  .pixel-plane{width:80px!important;height:35px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .forest-canopy-wind,.pixel-balloon,.pixel-plane,.falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite{animation:none!important}
+}

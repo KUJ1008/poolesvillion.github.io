@@ -161,12 +161,12 @@ export default function App() {
     const handleNextPrompt = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' || event.repeat) return;
       const target = event.target as HTMLElement | null;
-      if (target?.closest('button, a, input, textarea, select')) return;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
       event.preventDefault();
       nextQuestion();
     };
-    window.addEventListener('keydown', handleNextPrompt);
-    return () => window.removeEventListener('keydown', handleNextPrompt);
+    window.addEventListener('keydown', handleNextPrompt, true);
+    return () => window.removeEventListener('keydown', handleNextPrompt, true);
   }, [screen, game?.index, game?.done]);
 
   useEffect(() => {

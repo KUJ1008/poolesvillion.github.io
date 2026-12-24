@@ -53,7 +53,7 @@ const readGame = (date: string, run: 1 | 2): Game | null => {
 const storeGame = (game: Game) => { try { localStorage.setItem(storageKey + '.' + game.run, JSON.stringify(game)); } catch { /* Local save is optional. */ } };
 
 function Falcon({ className = '' }: { className?: string }) {
-  return <img className={'falcon-sprite ' + className} src={import.meta.env.BASE_URL + 'falcon.png'} alt="Black and gold Poolesvillion falcon" draggable={false}/>;
+  return <span className={'falcon-sprite ' + className} role="img" aria-label="Black and gold Poolesvillion falcon"/>;
 }
 
 function PixelBalloon({ className = '' }: { className?: string }) {

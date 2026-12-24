@@ -1,0 +1,39 @@
+/* Poolesvillion flight-world art direction */
+.flight-world,.reveal-world{position:relative!important;overflow:hidden!important;isolation:isolate!important;background:#0879c6!important;border:1px solid #477fae!important;box-shadow:inset 0 0 70px #061b3c55,0 16px 40px #020b1b88!important}
+.world-scroll{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;height:500%!important;overflow:visible!important;will-change:transform!important;transition:transform 1.6s cubic-bezier(.18,.72,.2,1)!important;background:transparent!important}
+.world-panorama{position:absolute!important;left:50%!important;top:0!important;width:auto!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center!important;transform:translateX(-50%)!important;image-rendering:auto!important;user-select:none!important;pointer-events:none!important;z-index:0!important}
+.forest-canopy-wind{position:absolute!important;left:50%!important;top:0!important;width:auto!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center!important;transform:translateX(-50%)!important;clip-path:inset(76% 0 0 0)!important;z-index:2!important;pointer-events:none!important;opacity:.98!important;transform-origin:50% 100%!important;animation:forestWind 5.8s ease-in-out infinite alternate!important}
+.world-scroll:before,.world-scroll:after{content:"";position:absolute;z-index:1;left:0;width:100%;height:100%;pointer-events:none;background-repeat:repeat-x;opacity:.28;mix-blend-mode:screen}
+.world-scroll:before{top:8%;background-image:radial-gradient(ellipse at 20% 50%,#fff9 0 2%,transparent 2.5%),radial-gradient(ellipse at 60% 45%,#fff8 0 3%,transparent 3.5%),radial-gradient(ellipse at 85% 58%,#fff8 0 2.5%,transparent 3%);background-size:620px 220px;animation:cloudLayerDrift 85s linear infinite}
+.world-scroll:after{top:23%;background-image:radial-gradient(ellipse at 18% 55%,#f5fbff 0 3%,transparent 3.5%),radial-gradient(ellipse at 52% 40%,#f5fbff 0 4%,transparent 4.5%),radial-gradient(ellipse at 82% 60%,#f5fbff 0 3%,transparent 3.5%);background-size:780px 260px;animation:cloudLayerDrift 115s linear infinite reverse;opacity:.2}
+.pixel-plane{position:absolute!important;z-index:4!important;filter:drop-shadow(0 3px 4px #061b3c77)!important;will-change:transform!important}
+.pixel-plane.plane-one{top:37%!important;left:0!important;animation:planeAcross 29s linear infinite!important}
+.pixel-plane.plane-two{top:46%!important;left:0!important;animation:planeAcrossReverse 37s linear infinite!important;animation-delay:-12s!important}
+.pixel-balloon{z-index:4!important;filter:drop-shadow(0 5px 7px #10284b66)!important;animation:balloonFloat 22s ease-in-out infinite!important}
+.pixel-balloon.balloon-one{top:62%!important;left:17%!important}
+.pixel-balloon.balloon-two{top:67%!important;left:74%!important;animation-delay:-8s!important}
+.pixel-balloon.balloon-three{top:58%!important;left:49%!important;animation-delay:-15s!important}
+.falcon-marker,.reveal-falcon{position:absolute!important;left:50%!important;width:180px!important;height:140px!important;margin-left:-90px!important;z-index:10!important;filter:drop-shadow(0 9px 8px #06172b99) drop-shadow(0 0 15px #e4b94a44)!important;transform-origin:50% 70%!important}
+.falcon-marker{animation:falconTakeoff 1.65s cubic-bezier(.16,.8,.22,1) both,falconBank 3.2s ease-in-out 1.65s infinite!important}
+.reveal-falcon{animation:falconBank 3s ease-in-out infinite!important}
+.falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;image-rendering:pixelated!important;opacity:1!important;filter:drop-shadow(0 3px 2px #071a2d99) drop-shadow(0 0 7px #f2c65a55)!important;transform-origin:50% 62%!important;animation:falconWingbeat .58s steps(2,end) infinite alternate!important}
+.altitude-scale{z-index:14!important;color:#fff4d4!important;text-shadow:0 2px 5px #08264d,0 0 12px #08264d!important}
+.flight-caption{z-index:14!important;background:#071c31d9!important;border:1px solid #d5a12e!important;color:#f2d47c!important;box-shadow:0 5px 18px #03132788!important}
+.flight-caption span{color:#fff0c0!important}
+.reveal-hud,.reveal-card{z-index:15!important}
+.flight-world:before,.reveal-world:before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(180deg,#0717441c 0%,transparent 24%,transparent 72%,#092d3b35 100%)}
+.flight-world:after,.reveal-world:after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;box-shadow:inset 0 0 75px #07162f66;background:linear-gradient(90deg,#07162f20,transparent 12%,transparent 88%,#07162f20)}
+.home-scene{background-image:url('/flight-world.webp')!important;background-size:cover!important;background-position:center bottom!important}
+.home-scene .sun-disc,.home-scene>.cloud,.home-scene .distant-ridge,.home-scene .launch-tower{display:none!important}
+.home-scene .hero-falcon{filter:drop-shadow(0 4px 4px #06172b99) drop-shadow(0 0 8px #f2c65a55)!important;animation:heroTakeoff 2.8s ease-in-out infinite!important}
+@keyframes forestWind{0%{transform:translateX(calc(-50% - 3px)) skewX(-.22deg) scaleX(1.002)}100%{transform:translateX(calc(-50% + 3px)) skewX(.22deg) scaleX(1.006)}}
+@keyframes cloudLayerDrift{from{background-position-x:0}to{background-position-x:1000px}}
+@keyframes planeAcross{0%{transform:translateX(-18vw) translateY(8px)}45%{transform:translateX(48vw) translateY(-8px)}100%{transform:translateX(118vw) translateY(2px)}}
+@keyframes planeAcrossReverse{0%{transform:translateX(118vw) translateY(4px) scaleX(-1)}50%{transform:translateX(45vw) translateY(-7px) scaleX(-1)}100%{transform:translateX(-18vw) translateY(4px) scaleX(-1)}}
+@keyframes balloonFloat{0%,100%{translate:0 0}25%{translate:13px -10px}50%{translate:22px -22px}75%{translate:6px -11px}}
+@keyframes falconTakeoff{0%{transform:translateY(38px) translateX(-12px) rotate(-8deg) scale(.78)}65%{transform:translateY(-10px) translateX(8px) rotate(5deg) scale(1.04)}100%{transform:translateY(0) translateX(0) rotate(0) scale(1)}}
+@keyframes falconBank{0%,100%{translate:-7px 2px;rotate:-2.5deg}50%{translate:8px -8px;rotate:2.5deg}}
+@keyframes falconWingbeat{0%{transform:scaleY(.84) rotateX(18deg) rotate(-1deg)}100%{transform:scaleY(1.06) rotateX(-18deg) rotate(1deg)}}
+@keyframes heroTakeoff{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+@media(max-width:700px){.falcon-marker,.reveal-falcon{width:138px!important;height:108px!important;margin-left:-69px!important}.pixel-plane{width:80px!important;height:35px!important}.pixel-balloon.balloon-one{width:48px!important;height:68px!important}.pixel-balloon.balloon-two{width:36px!important;height:51px!important}.pixel-balloon.balloon-three{width:30px!important;height:43px!important}.altitude-scale{font-size:13px!important}.home-scene{min-height:330px!important}}
+@media(prefers-reduced-motion:reduce){.world-scroll,.forest-canopy-wind,.pixel-plane,.pixel-balloon,.falcon-marker,.reveal-falcon,.falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite,.home-scene .hero-falcon{animation:none!important;transition:none!important}}

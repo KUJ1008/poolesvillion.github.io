@@ -138,7 +138,12 @@ footer b{color:#c1a15a;font-weight:500}
 .falcon-marker,.reveal-falcon{position:absolute;left:50%;z-index:17;width:164px;height:184px;margin-left:-82px;filter:drop-shadow(0 9px 9px #06172b99) drop-shadow(0 0 14px #f5c65b42);pointer-events:none;transform-origin:50% 65%}
 .falcon-marker{animation:falconSoar 2.2s ease-in-out infinite}
 .reveal-falcon{animation:falconSoar 2.1s ease-in-out infinite}
-.falcon-sprite{display:block;width:100%;height:100%;background-image:url('/falcon-flight.webp');background-repeat:no-repeat;background-size:800% 100%;background-position:0 50%;image-rendering:pixelated;filter:drop-shadow(0 2px 3px #07182799);animation:falconWingCycle .76s steps(8,end) infinite}
+.falcon-sprite{display:block;position:relative;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 2px 3px #07182799)}
+.falcon-sprite>svg{display:block;width:100%;height:100%;overflow:visible}
+.falcon-far-wing{transform-box:fill-box;transform-origin:82% 86%;animation:farWingFlap .34s steps(5,end) infinite alternate}
+.falcon-near-wing{transform-box:fill-box;transform-origin:18% 88%;animation:nearWingFlap .34s steps(5,end) infinite alternate}
+.brand-crest .falcon-sprite>svg{width:100%;height:100%}
+.brand-crest .falcon-far-wing,.brand-crest .falcon-near-wing{animation:none}
 .brand-crest .falcon-sprite{width:32px;height:28px;background-size:800% 100%;animation:none;filter:none}
 .flight-caption{position:absolute;left:clamp(16px,4vw,58px);bottom:clamp(18px,3vh,34px);z-index:18;display:grid;gap:3px;padding:10px 13px;border:1px solid #e7b849a0;border-radius:6px;background:#07182dda;box-shadow:0 6px 18px #04112666;font:9px 'DM Mono',monospace;letter-spacing:1px;color:#e6c879}
 .flight-caption span{font:18px 'DM Mono',monospace;color:#fff2cf}
@@ -226,7 +231,8 @@ footer b{color:#c1a15a;font-weight:500}
 .share-button{width:100%;min-height:44px;margin-top:11px;border:1px solid #d4ac54;border-radius:6px;background:#122b42;color:#f0d17e;display:flex;align-items:center;justify-content:center;gap:9px;font:10px 'DM Mono',monospace;letter-spacing:.9px;text-transform:uppercase}
 .share-button:hover{background:#203d58}
 .return-note{text-align:center;color:#95a6b8;font:9px 'DM Mono',monospace;letter-spacing:1px;margin:14px 0 0}
-@keyframes falconWingCycle{from{background-position:0 50%}to{background-position:100% 50%}}
+@keyframes farWingFlap{0%{transform:rotate(-48deg) scaleY(.88)}50%{transform:rotate(-8deg) scaleY(1)}100%{transform:rotate(38deg) scaleY(.9)}}
+@keyframes nearWingFlap{0%{transform:rotate(44deg) scaleY(.88)}50%{transform:rotate(7deg) scaleY(1)}100%{transform:rotate(-38deg) scaleY(.9)}}to{background-position:100% 50%}}
 @keyframes falconSoar{0%,100%{transform:translate3d(-7px,2px,0) rotate(-2.5deg)}50%{transform:translate3d(8px,-9px,0) rotate(2.5deg)}}
 @keyframes perchTakeoff{0%,8%{transform:translate(0,0) rotate(-2deg)}18%{transform:translate(10px,-28px) rotate(3deg)}38%{transform:translate(30px,-100px) rotate(2deg)}58%{transform:translate(15px,-70px) rotate(-2deg)}78%{transform:translate(-2px,-12px) rotate(1deg)}100%{transform:translate(0,0) rotate(-2deg)}}
 @keyframes forestSway{0%{transform:translateX(-1.5px) skewX(-.25deg)}100%{transform:translateX(1.5px) skewX(.25deg)}}
@@ -315,3 +321,25 @@ footer b{color:#c1a15a;font-weight:500}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Retro forest motion: individual canopy crowns, not a second copy of the panorama. */
+.foreground-trees{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sway-tree{position:absolute;display:block;bottom:-2%;width:28%;height:54%;transform-origin:50% 100%;image-rendering:pixelated}
+.sway-tree:before{content:"";position:absolute;left:46%;bottom:0;width:9%;height:78%;background:repeating-linear-gradient(90deg,#493b2b 0 7px,#67503a 7px 13px,#352c25 13px 17px);box-shadow: -4px -2px #2d3827,8px -8px #786044}
+.sway-tree:after{content:"";position:absolute;left:0;top:0;width:100%;height:58%;background:#285b32;clip-path:polygon(50% 0,64% 10%,78% 8%,86% 22%,100% 30%,91% 47%,98% 62%,77% 68%,70% 88%,50% 78%,30% 92%,22% 72%,2% 65%,12% 47%,0 31%,20% 22%,30% 8%);box-shadow:inset 0 -9px #173d29;filter:drop-shadow(5px 7px 0 #102b20)}
+.tree-left{left:-8%;height:63%;width:35%;animation:treeSwayLeft 7.5s ease-in-out infinite alternate}
+.tree-mid{left:32%;height:52%;width:30%;animation:treeSwayMid 9s ease-in-out infinite alternate-reverse}
+.tree-right{right:-8%;height:67%;width:36%;animation:treeSwayRight 8.2s ease-in-out infinite alternate}
+.tree-left:after{background:#24572e}.tree-mid:after{background:#326b36}.tree-right:after{background:#214d2b}
+.world-panorama{z-index:0}
+.world-scroll{height:500%;background:#1579c2}
+.falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite{animation:none}
+.falcon-marker,.reveal-falcon{width:164px;height:184px}
+.falcon-marker{animation:falconSoar 2.2s ease-in-out infinite}
+.falcon-marker .falcon-sprite>svg,.reveal-falcon .falcon-sprite>svg{overflow:visible}
+.falcon-marker .falcon-sprite>svg .falcon-near-wing{animation:nearWingFlap .32s steps(5,end) infinite alternate}
+.falcon-marker .falcon-sprite>svg .falcon-far-wing{animation:farWingFlap .36s steps(5,end) infinite alternate-reverse}
+@keyframes treeSwayLeft{from{transform:rotate(-1.7deg) translateX(-3px)}to{transform:rotate(1.8deg) translateX(3px)}}
+@keyframes treeSwayMid{from{transform:rotate(1deg) translateX(2px)}to{transform:rotate(-1.2deg) translateX(-2px)}}
+@keyframes treeSwayRight{from{transform:rotate(-1.4deg) translateX(-2px)}to{transform:rotate(1.5deg) translateX(2px)}}
+@media(prefers-reduced-motion:reduce){.sway-tree,.falcon-marker .falcon-sprite>svg .falcon-near-wing,.falcon-marker .falcon-sprite>svg .falcon-far-wing{animation:none!important}}

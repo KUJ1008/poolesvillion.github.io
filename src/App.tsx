@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useId, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, useRef, type FormEvent } from 'react';
 import { ArrowRight, Copy } from 'lucide-react';
 import { bank, testRunTwo, type Question } from './questions';
 
@@ -53,58 +53,15 @@ const readGame = (date: string, run: 1 | 2): Game | null => {
 const storeGame = (game: Game) => { try { localStorage.setItem(storageKey + '.' + game.run, JSON.stringify(game)); } catch { /* Local save is optional. */ } };
 
 function Falcon({ className = '' }: { className?: string }) {
-  const gradientId = useId().replace(/:/g, '');
-  const wingGradientId = gradientId + '-wing';
-  const bodyGradientId = gradientId + '-body';
-  return <svg className={'falcon-sprite ' + className} viewBox="0 0 250 210" role="img" aria-label="Black and gold Poolesvillion falcon" shapeRendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id={wingGradientId} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#f4d36c"/><stop offset=".48" stopColor="#bd812d"/><stop offset="1" stopColor="#4a2a14"/>
-      </linearGradient>
-      <linearGradient id={bodyGradientId} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#dca543"/><stop offset=".55" stopColor="#8b541d"/><stop offset="1" stopColor="#382015"/>
-      </linearGradient>
-    </defs>
+  return <span className={'falcon-sprite ' + className} role="img" aria-label="Black and gold Poolesvillion falcon"/>;
+}
 
-    <g className="falcon-wing-pivot falcon-wing-far" transform="translate(137 99) scale(.78)">
-      <g className="falcon-wing-flap falcon-wing-flap-far">
-        <path d="M0 0 -13 -12 -29 -29 -47 -52 -59 -77 -70 -99 -78 -82 -86 -94 -92 -70 -102 -82 -107 -58 -120 -65 -108 -42 -125 -46 -105 -23 -112 -14 -80 -3 -48 3 -13 7Z" fill="#392515" stroke="#17100c" strokeWidth="4" strokeLinejoin="miter"/>
-        <path d="M-14 -8 -54 -59 -72 -89 M-29 -11 -74 -67 -91 -79 M-49 -4 -99 -45 -114 -53 M-65 0 -102 -23" fill="none" stroke="#a96f28" strokeWidth="4"/>
-        <path d="M-23 -21 -58 -67 M-42 -35 -77 -75 M-65 -48 -93 -78" fill="none" stroke="#edc15c" strokeWidth="2.5"/>
-      </g>
-    </g>
+function SkyCloud({ className = '' }: { className?: string }) {
+  return <span className={'sky-cloud ' + className} aria-hidden="true"><i/><i/><i/></span>;
+}
 
-    <g className="falcon-tail">
-      <path d="M96 105 39 137 27 129 78 101Z" fill="#241910" stroke="#140e0a" strokeWidth="3"/>
-      <path d="M98 104 43 119 31 110 84 98Z" fill="#69401c" stroke="#20140c" strokeWidth="2.5"/>
-      <path d="M82 105 43 128 M88 106 50 115" stroke="#d49a3c" strokeWidth="3"/>
-    </g>
-
-    <g className="falcon-body">
-      <path d="M73 97 Q91 80 119 84 L151 91 Q171 92 188 76 L204 82 Q197 105 176 118 Q151 131 122 123 Q94 117 78 110Z" fill="#21170f" stroke="#100b08" strokeWidth="4" strokeLinejoin="miter"/>
-      <path d="M106 104 Q128 112 151 108 Q169 104 182 94 Q173 117 150 122 Q126 127 106 116Z" fill={`url(#${bodyGradientId})`}/>
-      <path d="M91 92 112 86 126 91 107 98Z M118 89 139 94 151 94 133 100Z" fill="#b77a28"/>
-      <path d="M100 106 121 111 137 108 M127 117 148 115 M149 112 166 104" fill="none" stroke="#edc15c" strokeWidth="3"/>
-      <path d="M161 93 Q163 72 180 61 Q195 51 210 64 L216 78 235 82 215 91 205 85 Q197 100 178 103Z" fill="#2a1b11" stroke="#120c08" strokeWidth="3" strokeLinejoin="miter"/>
-      <path d="M176 67 Q191 54 204 65 L211 76 194 72 184 81Z" fill={`url(#${bodyGradientId})`}/>
-      <path d="M181 83 197 88 208 82 200 96 184 98 174 94Z" fill="#9b6424"/>
-      <path d="M211 77 237 82 216 91 207 87Z" fill="#e1ae48" stroke="#28170d" strokeWidth="2"/>
-      <path d="M228 83 239 82 231 89 220 90Z" fill="#5a3117"/>
-      <circle cx="205" cy="70" r="4.3" fill="#f0c65d"/>
-      <circle cx="206" cy="70" r="1.8" fill="#11100d"/>
-      <path d="M91 112 84 123 78 127 81 118 M116 120 110 132 102 136 107 124" fill="none" stroke="#b98132" strokeWidth="4" strokeLinecap="square"/>
-      <path d="M79 127 70 130 76 132 M102 136 94 140 101 140" fill="none" stroke="#e4b64e" strokeWidth="3" strokeLinecap="square"/>
-    </g>
-
-    <g className="falcon-wing-pivot falcon-wing-near" transform="translate(137 101)">
-      <g className="falcon-wing-flap falcon-wing-flap-near">
-        <path d="M0 0 -12 -15 -29 -34 -44 -61 -56 -89 -64 -115 -73 -96 -81 -110 -88 -83 -98 -97 -104 -70 -117 -78 -105 -52 -123 -57 -103 -30 -111 -19 -78 -5 -47 3 -12 8Z" fill={`url(#${wingGradientId})`} stroke="#1b110b" strokeWidth="4" strokeLinejoin="miter"/>
-        <path d="M-12 -8 -48 -67 -66 -105 M-28 -10 -72 -76 -88 -94 M-47 -5 -96 -48 -112 -66 M-64 0 -104 -27" fill="none" stroke="#f1c45b" strokeWidth="4"/>
-        <path d="M-25 -29 -59 -83 M-43 -43 -78 -91 M-65 -59 -91 -91" fill="none" stroke="#744319" strokeWidth="3"/>
-        <path d="M-16 -12 -44 -54 -60 -78" fill="none" stroke="#f6d77c" strokeWidth="2"/>
-      </g>
-    </g>
-  </svg>;
+function FallingLeaf({ className = '' }: { className?: string }) {
+  return <span className={'falling-leaf ' + className} aria-hidden="true"/>;
 }
 
 function PixelBalloon({ className = '' }: { className?: string }) {
@@ -133,6 +90,7 @@ export default function App() {
   const [game, setGame] = useState<Game | null>(() => readGame(today(), 1));
   const [screen, setScreen] = useState<Screen>('home');
   const [answer, setAnswer] = useState('');
+  const answerFormRef = useRef<HTMLFormElement>(null);
   const [notice, setNotice] = useState('');
   const [pendingCorrection, setPendingCorrection] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -273,7 +231,15 @@ export default function App() {
     </header>
     <main className={screen === 'play' ? 'main-game' : ''}>
       {screen === 'home' && <section className="landing">
-        <div className="sky-scene home-scene"><div className="sun-disc"/><div className="cloud cloud-one"/><div className="cloud cloud-two"/><div className="cloud cloud-three"/><div className="distant-ridge"/><div className="launch-tower"><span/></div><Falcon className="hero-falcon"/><div className="scene-label">Poolesville, Maryland <span>39.14° N / 77.42° W</span></div></div>
+        <div className="sky-scene home-scene">
+          <div className="home-world-art"/>
+          <SkyCloud className="home-cloud home-cloud-one"/><SkyCloud className="home-cloud home-cloud-two"/><SkyCloud className="home-cloud home-cloud-three"/>
+          <PixelPlane className="home-plane home-plane-one"/><PixelPlane className="home-plane home-plane-two"/>
+          <PixelBalloon className="home-balloon home-balloon-one"/><PixelBalloon className="home-balloon home-balloon-two"/>
+          <FallingLeaf className="home-leaf home-leaf-one"/><FallingLeaf className="home-leaf home-leaf-two"/>
+          <Falcon className="hero-falcon"/>
+          <div className="scene-label">Poolesville, Maryland <span>39.14° N / 77.42° W</span></div>
+        </div>
         <div className="landing-copy"><div className="eyebrow">THE Poolesville Daily Challenge</div><h1>POOLES<br/><span>VILLION.</span></h1><p className="tagline">Think rare. Fly higher.</p><p className="intro">Seven open-ended prompts. Twenty-five seconds per prompt.<br/>Try as many answers as you like. Your first valid answer earns the points.</p>
           <div className="run-switch"><span>TEST FLIGHT</span><button className={selectedRun === 1 ? 'selected' : ''} onClick={() => { setSelectedRun(1); setGame(readGame(date, 1)); setScreen('home'); }}>RUN 1</button><button className={selectedRun === 2 ? 'selected' : ''} onClick={() => { setSelectedRun(2); setGame(readGame(date, 2)); setScreen('home'); }}>RUN 2</button></div><div className="mission-stats"><div><b>07</b><small>PROMPTS</small></div><i/><div><b>25<span>s</span></b><small>PER PROMPT</small></div><i/><div><b>∞</b><small>TRIES / PROMPT</small></div></div>
           <button className="launch-button" onClick={start}><span>▲</span> {readGame(date, selectedRun) ? readGame(date, selectedRun)!.done ? 'REPLAY FLIGHT' : 'RESUME FLIGHT' : 'BEGIN FLIGHT'} <span>▲</span></button>
@@ -286,13 +252,12 @@ export default function App() {
         <div className="timer-track" aria-label={seconds + ' seconds remaining'}><i style={{ width: timePercent + '%' }}/></div>
         <div className="flight-world">
           <div className="world-scroll" style={{ transform: `translateY(${-86 + altitude * 0.86}%)` }}>
-            <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
-            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
-            <PixelBalloon className="balloon-one" />
-            <PixelBalloon className="balloon-two" />
-            <PixelBalloon className="balloon-three" />
-            <PixelPlane className="plane-one" />
-            <PixelPlane className="plane-two" />
+            <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" draggable={false}/>
+            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "forest-foreground.webp"} alt="" draggable={false}/>
+            <SkyCloud className="cloud-a"/><SkyCloud className="cloud-b"/><SkyCloud className="cloud-c"/><SkyCloud className="cloud-d"/>
+            <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/><PixelBalloon className="balloon-three"/>
+            <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/><PixelPlane className="plane-three"/>
+            <FallingLeaf className="leaf-one"/><FallingLeaf className="leaf-two"/><FallingLeaf className="leaf-three"/><FallingLeaf className="leaf-four"/>
           </div>
           <div className="altitude-scale"><span>7,000 FT · SUMMIT</span><span>5,000 FT</span><span>3,000 FT</span><span>1,000 FT</span><span>TAKEOFF · 0 FT</span></div>
           <div className="falcon-marker" style={{ top: `calc(68% - ${altitude * 0.55}%)` }}><Falcon/></div>
@@ -302,7 +267,7 @@ export default function App() {
           <div className="prompt-kicker">PROMPT {game.index + 1} OF 7 <span>·</span> {question.category}</div>
           <h2>{question.prompt}</h2>
           <p>Keep trying until an answer is accepted or the 25-second timer expires.</p>
-          <form onSubmit={submit}><input autoFocus value={answer} onChange={event => { setAnswer(event.target.value); setPendingCorrection(null); }} placeholder="ENTER AN ANSWER..." aria-label="Your answer" autoComplete="off"/><button type="submit" disabled={!answer.trim()} aria-label={pendingCorrection ? "Accept correction" : "Submit answer"}><ArrowRight size={20}/></button></form>
+          <form ref={answerFormRef} onSubmit={submit} className="answer-form"><input autoFocus value={answer} onChange={event => { setAnswer(event.target.value); setPendingCorrection(null); }} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); if (answer.trim()) answerFormRef.current?.requestSubmit(); } }} placeholder="TYPE YOUR ANSWER..." aria-label="Your answer" autoComplete="off"/><button type="submit" disabled={!answer.trim()} aria-label={pendingCorrection ? "Accept correction" : "Submit answer"}><ArrowRight size={20}/><span>SUBMIT</span></button></form>
           <div className={'answer-notice ' + (notice.startsWith('NOT FOUND') ? 'not-found' : notice.startsWith('ALREADY') ? 'duplicate' : 'found')}>{notice || 'UNLIMITED ATTEMPTS · ONE POINT-SCORING ANSWER'}</div>
           <div className="accepted-strip"><span>YOUR ANSWER</span><div>{currentAccepted.length ? currentAccepted.map(item => <b key={item.accepted}>{item.accepted} <i>+{item.points}</i></b>) : <small>NO ANSWER SCORED YET</small>}</div></div>
         </div>
@@ -312,13 +277,12 @@ export default function App() {
       {screen === 'reveal' && game && question && <section className="reveal-screen">
         <div className="reveal-world">
           <div className="world-scroll" style={{ transform: `translateY(${-86 + altitude * 0.86}%)` }}>
-            <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
-            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" />
-            <PixelBalloon className="balloon-one" />
-            <PixelBalloon className="balloon-two" />
-            <PixelBalloon className="balloon-three" />
-            <PixelPlane className="plane-one" />
-            <PixelPlane className="plane-two" />
+            <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" draggable={false}/>
+            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "forest-foreground.webp"} alt="" draggable={false}/>
+            <SkyCloud className="cloud-a"/><SkyCloud className="cloud-b"/><SkyCloud className="cloud-c"/><SkyCloud className="cloud-d"/>
+            <PixelBalloon className="balloon-one"/><PixelBalloon className="balloon-two"/><PixelBalloon className="balloon-three"/>
+            <PixelPlane className="plane-one"/><PixelPlane className="plane-two"/><PixelPlane className="plane-three"/>
+            <FallingLeaf className="leaf-one"/><FallingLeaf className="leaf-two"/><FallingLeaf className="leaf-three"/><FallingLeaf className="leaf-four"/>
           </div>
           <div className="reveal-falcon" style={{ top: `calc(68% - ${altitude * 0.55}%)` }}><Falcon/></div>
           <div className="reveal-hud"><span>ALTITUDE</span><b>{altitudeFeet.toLocaleString()} FT</b></div>

@@ -107,7 +107,8 @@ footer b{color:#c1a15a;font-weight:500}
 .flight-world:after,.reveal-world:after{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;box-shadow:inset 0 0 75px #06152c70}
 .world-scroll{position:absolute;left:0;top:0;width:100%;height:500%;overflow:hidden;will-change:transform;transition:transform 1.15s cubic-bezier(.18,.72,.2,1);background:#1579c2}
 .world-panorama{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;user-select:none;z-index:0}
-.forest-canopy-wind{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;clip-path:inset(66% 0 0 0);transform-origin:50% 100%;z-index:2;pointer-events:none;animation:forestSway 6.2s ease-in-out infinite alternate}
+.forest-canopy-wind{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;clip-path:inset(66% 0 0 0);transform-origin:50% 100%;z-index:2;pointer-events:none;animation:forestSway 5.4s ease-in-out infinite alternate;will-change:transform;filter:drop-shadow(0 -5px 5px #071b1670)}
+.home-canopy-wind{position:absolute;inset:-3% 0 0;width:100%;height:103%;object-fit:cover;object-position:center 63%;clip-path:inset(48% 0 0 0);transform-origin:50% 100%;z-index:3;pointer-events:none;animation:forestSway 5.8s ease-in-out infinite alternate;will-change:transform;filter:drop-shadow(0 -5px 5px #071b1670)}
 .sky-cloud{position:absolute;display:block;width:clamp(110px,17vw,240px);height:36px;pointer-events:none;z-index:3;opacity:.92;filter:drop-shadow(0 5px 6px #2863a055)}
 .sky-cloud:before,.sky-cloud:after,.sky-cloud i{content:'';position:absolute;bottom:0;display:block;border-radius:50px 50px 14px 14px;background:linear-gradient(180deg,#fffdf5,#d6e8f7 85%);box-shadow:inset 0 -5px 0 #a9cfe9aa}
 .sky-cloud:before{left:13%;width:37%;height:34px}
@@ -235,7 +236,7 @@ footer b{color:#c1a15a;font-weight:500}
 @keyframes nearWingFlap{0%{transform:rotate(44deg) scaleY(.88)}50%{transform:rotate(7deg) scaleY(1)}100%{transform:rotate(-38deg) scaleY(.9)}}to{background-position:100% 50%}}
 @keyframes falconSoar{0%,100%{transform:translate3d(-7px,2px,0) rotate(-2.5deg)}50%{transform:translate3d(8px,-9px,0) rotate(2.5deg)}}
 @keyframes perchTakeoff{0%,8%{transform:translate(0,0) rotate(-2deg)}18%{transform:translate(10px,-28px) rotate(3deg)}38%{transform:translate(30px,-100px) rotate(2deg)}58%{transform:translate(15px,-70px) rotate(-2deg)}78%{transform:translate(-2px,-12px) rotate(1deg)}100%{transform:translate(0,0) rotate(-2deg)}}
-@keyframes forestSway{0%{transform:translateX(-1.5px) skewX(-.25deg)}100%{transform:translateX(1.5px) skewX(.25deg)}}
+@keyframes forestSway{0%{transform:translate3d(-5px,0,0) rotate(-.32deg) skewX(-.35deg)}100%{transform:translate3d(5px,0,0) rotate(.32deg) skewX(.35deg)}}
 @keyframes cloudTraverse{0%{transform:translateX(-10vw) translateY(0)}50%{transform:translateX(60vw) translateY(-9px)}100%{transform:translateX(130vw) translateY(2px)}}
 @keyframes planeTraverse{0%{transform:translateX(-18vw) translateY(5px)}50%{transform:translateX(52vw) translateY(-8px)}100%{transform:translateX(120vw) translateY(3px)}}
 @keyframes planeTraverseReverse{0%{transform:translateX(120vw) translateY(2px) scaleX(-1)}50%{transform:translateX(49vw) translateY(-6px) scaleX(-1)}100%{transform:translateX(-18vw) translateY(4px) scaleX(-1)}}
@@ -346,5 +347,4 @@ footer b{color:#c1a15a;font-weight:500}
 
 
 /* Remove the temporary geometric tree placeholders; the illustrated forest in the panorama is the source of truth. */
-.foreground-trees,
-.foreground-trees .sway-tree { display: none !important; }
+

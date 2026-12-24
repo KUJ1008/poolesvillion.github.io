@@ -343,3 +343,8 @@ footer b{color:#c1a15a;font-weight:500}
 @keyframes treeSwayMid{from{transform:rotate(1deg) translateX(2px)}to{transform:rotate(-1.2deg) translateX(-2px)}}
 @keyframes treeSwayRight{from{transform:rotate(-1.4deg) translateX(-2px)}to{transform:rotate(1.5deg) translateX(2px)}}
 @media(prefers-reduced-motion:reduce){.sway-tree,.falcon-marker .falcon-sprite>svg .falcon-near-wing,.falcon-marker .falcon-sprite>svg .falcon-far-wing{animation:none!important}}
+
+
+/* Remove the temporary geometric tree placeholders; the illustrated forest in the panorama is the source of truth. */
+.foreground-trees,
+.foreground-trees .sway-tree { display: none !important; }

@@ -37,3 +37,45 @@
 @keyframes heroTakeoff{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
 @media(max-width:700px){.falcon-marker,.reveal-falcon{width:138px!important;height:108px!important;margin-left:-69px!important}.pixel-plane{width:80px!important;height:35px!important}.pixel-balloon.balloon-one{width:48px!important;height:68px!important}.pixel-balloon.balloon-two{width:36px!important;height:51px!important}.pixel-balloon.balloon-three{width:30px!important;height:43px!important}.altitude-scale{font-size:13px!important}.home-scene{min-height:330px!important}}
 @media(prefers-reduced-motion:reduce){.world-scroll,.forest-canopy-wind,.pixel-plane,.pixel-balloon,.falcon-marker,.reveal-falcon,.falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite,.home-scene .hero-falcon{animation:none!important;transition:none!important}}
+
+
+/* Real falcon flap: eight drawn wing poses, no body stretching. */
+.falcon-sprite{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  background-image:url('/falcon-flight.svg')!important;
+  background-repeat:no-repeat!important;
+  background-position:0% 0%!important;
+  background-size:800% 100%!important;
+  image-rendering:pixelated!important;
+  filter:drop-shadow(0 3px 2px #071a2d99) drop-shadow(0 0 7px #f2c65a55)!important;
+}
+.falcon-marker,.reveal-falcon{
+  width:180px!important;height:210px!important;margin-left:-90px!important;margin-top:-48px!important;
+}
+.falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite,.home-scene .hero-falcon,.result-bird{
+  animation:falconFlap .8s steps(8,end) infinite!important;
+  transform:none!important;
+}
+@keyframes falconFlap{
+  from{background-position:0% 0%}
+  to{background-position:100% 0%}
+}
+.brand-crest .falcon-sprite{
+  background-image:url('/falcon.png')!important;
+  background-size:contain!important;
+  background-position:center!important;
+  animation:none!important;
+}
+.home-scene .hero-falcon{
+  width:180px!important;height:210px!important;
+}
+.result-bird{width:110px!important;height:128px!important}
+@media(max-width:700px){
+  .falcon-marker,.reveal-falcon{width:138px!important;height:161px!important;margin-left:-69px!important;margin-top:-38px!important}
+  .home-scene .hero-falcon{width:138px!important;height:161px!important}
+  .result-bird{width:84px!important;height:98px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .falcon-marker .falcon-sprite,.reveal-falcon .falcon-sprite,.home-scene .hero-falcon,.result-bird{animation:none!important;background-position:0% 0%!important}
+}

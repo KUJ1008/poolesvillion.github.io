@@ -53,7 +53,55 @@ const readGame = (date: string, run: 1 | 2): Game | null => {
 const storeGame = (game: Game) => { try { localStorage.setItem(storageKey + '.' + game.run, JSON.stringify(game)); } catch { /* Local save is optional. */ } };
 
 function Falcon({ className = '' }: { className?: string }) {
-  return <span className={'falcon-sprite ' + className} role="img" aria-label="Black and gold Poolesvillion falcon"/>;
+  return <svg className={'falcon-sprite ' + className} viewBox="0 0 250 210" role="img" aria-label="Black and gold Poolesvillion falcon" shapeRendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="falconWingGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#f4d36c"/><stop offset=".48" stopColor="#bd812d"/><stop offset="1" stopColor="#4a2a14"/>
+      </linearGradient>
+      <linearGradient id="falconBodyGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#dca543"/><stop offset=".55" stopColor="#8b541d"/><stop offset="1" stopColor="#382015"/>
+      </linearGradient>
+    </defs>
+
+    <g className="falcon-wing-pivot falcon-wing-far" transform="translate(137 99) scale(.78)">
+      <g className="falcon-wing-flap falcon-wing-flap-far">
+        <path d="M0 0 -13 -12 -29 -29 -47 -52 -59 -77 -70 -99 -78 -82 -86 -94 -92 -70 -102 -82 -107 -58 -120 -65 -108 -42 -125 -46 -105 -23 -112 -14 -80 -3 -48 3 -13 7Z" fill="#392515" stroke="#17100c" strokeWidth="4" strokeLinejoin="miter"/>
+        <path d="M-14 -8 -54 -59 -72 -89 M-29 -11 -74 -67 -91 -79 M-49 -4 -99 -45 -114 -53 M-65 0 -102 -23" fill="none" stroke="#a96f28" strokeWidth="4"/>
+        <path d="M-23 -21 -58 -67 M-42 -35 -77 -75 M-65 -48 -93 -78" fill="none" stroke="#edc15c" strokeWidth="2.5"/>
+      </g>
+    </g>
+
+    <g className="falcon-tail">
+      <path d="M96 105 39 137 27 129 78 101Z" fill="#241910" stroke="#140e0a" strokeWidth="3"/>
+      <path d="M98 104 43 119 31 110 84 98Z" fill="#69401c" stroke="#20140c" strokeWidth="2.5"/>
+      <path d="M82 105 43 128 M88 106 50 115" stroke="#d49a3c" strokeWidth="3"/>
+    </g>
+
+    <g className="falcon-body">
+      <path d="M73 97 Q91 80 119 84 L151 91 Q171 92 188 76 L204 82 Q197 105 176 118 Q151 131 122 123 Q94 117 78 110Z" fill="#21170f" stroke="#100b08" strokeWidth="4" strokeLinejoin="miter"/>
+      <path d="M106 104 Q128 112 151 108 Q169 104 182 94 Q173 117 150 122 Q126 127 106 116Z" fill="url(#falconBodyGold)"/>
+      <path d="M91 92 112 86 126 91 107 98Z M118 89 139 94 151 94 133 100Z" fill="#b77a28"/>
+      <path d="M100 106 121 111 137 108 M127 117 148 115 M149 112 166 104" fill="none" stroke="#edc15c" strokeWidth="3"/>
+      <path d="M161 93 Q163 72 180 61 Q195 51 210 64 L216 78 235 82 215 91 205 85 Q197 100 178 103Z" fill="#2a1b11" stroke="#120c08" strokeWidth="3" strokeLinejoin="miter"/>
+      <path d="M176 67 Q191 54 204 65 L211 76 194 72 184 81Z" fill="url(#falconBodyGold)"/>
+      <path d="M181 83 197 88 208 82 200 96 184 98 174 94Z" fill="#9b6424"/>
+      <path d="M211 77 237 82 216 91 207 87Z" fill="#e1ae48" stroke="#28170d" strokeWidth="2"/>
+      <path d="M228 83 239 82 231 89 220 90Z" fill="#5a3117"/>
+      <circle cx="205" cy="70" r="4.3" fill="#f0c65d"/>
+      <circle cx="206" cy="70" r="1.8" fill="#11100d"/>
+      <path d="M91 112 84 123 78 127 81 118 M116 120 110 132 102 136 107 124" fill="none" stroke="#b98132" strokeWidth="4" strokeLinecap="square"/>
+      <path d="M79 127 70 130 76 132 M102 136 94 140 101 140" fill="none" stroke="#e4b64e" strokeWidth="3" strokeLinecap="square"/>
+    </g>
+
+    <g className="falcon-wing-pivot falcon-wing-near" transform="translate(137 101)">
+      <g className="falcon-wing-flap falcon-wing-flap-near">
+        <path d="M0 0 -12 -15 -29 -34 -44 -61 -56 -89 -64 -115 -73 -96 -81 -110 -88 -83 -98 -97 -104 -70 -117 -78 -105 -52 -123 -57 -103 -30 -111 -19 -78 -5 -47 3 -12 8Z" fill="url(#falconWingGold)" stroke="#1b110b" strokeWidth="4" strokeLinejoin="miter"/>
+        <path d="M-12 -8 -48 -67 -66 -105 M-28 -10 -72 -76 -88 -94 M-47 -5 -96 -48 -112 -66 M-64 0 -104 -27" fill="none" stroke="#f1c45b" strokeWidth="4"/>
+        <path d="M-25 -29 -59 -83 M-43 -43 -78 -91 M-65 -59 -91 -91" fill="none" stroke="#744319" strokeWidth="3"/>
+        <path d="M-16 -12 -44 -54 -60 -78" fill="none" stroke="#f6d77c" strokeWidth="2"/>
+      </g>
+    </g>
+  </svg>;
 }
 
 function PixelBalloon({ className = '' }: { className?: string }) {

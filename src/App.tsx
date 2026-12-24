@@ -82,11 +82,11 @@ function Falcon({ className = '' }: { className?: string }) {
 
     <g className="falcon-body">
       <path d="M73 97 Q91 80 119 84 L151 91 Q171 92 188 76 L204 82 Q197 105 176 118 Q151 131 122 123 Q94 117 78 110Z" fill="#21170f" stroke="#100b08" strokeWidth="4" strokeLinejoin="miter"/>
-      <path d="M106 104 Q128 112 151 108 Q169 104 182 94 Q173 117 150 122 Q126 127 106 116Z" fill="url(#{bodyGradientId})"/>
+      <path d="M106 104 Q128 112 151 108 Q169 104 182 94 Q173 117 150 122 Q126 127 106 116Z" fill={`url(#${bodyGradientId})`}/>
       <path d="M91 92 112 86 126 91 107 98Z M118 89 139 94 151 94 133 100Z" fill="#b77a28"/>
       <path d="M100 106 121 111 137 108 M127 117 148 115 M149 112 166 104" fill="none" stroke="#edc15c" strokeWidth="3"/>
       <path d="M161 93 Q163 72 180 61 Q195 51 210 64 L216 78 235 82 215 91 205 85 Q197 100 178 103Z" fill="#2a1b11" stroke="#120c08" strokeWidth="3" strokeLinejoin="miter"/>
-      <path d="M176 67 Q191 54 204 65 L211 76 194 72 184 81Z" fill="url(#falconBodyGold)"/>
+      <path d="M176 67 Q191 54 204 65 L211 76 194 72 184 81Z" fill={`url(#${bodyGradientId})`}/>
       <path d="M181 83 197 88 208 82 200 96 184 98 174 94Z" fill="#9b6424"/>
       <path d="M211 77 237 82 216 91 207 87Z" fill="#e1ae48" stroke="#28170d" strokeWidth="2"/>
       <path d="M228 83 239 82 231 89 220 90Z" fill="#5a3117"/>
@@ -98,7 +98,7 @@ function Falcon({ className = '' }: { className?: string }) {
 
     <g className="falcon-wing-pivot falcon-wing-near" transform="translate(137 101)">
       <g className="falcon-wing-flap falcon-wing-flap-near">
-        <path d="M0 0 -12 -15 -29 -34 -44 -61 -56 -89 -64 -115 -73 -96 -81 -110 -88 -83 -98 -97 -104 -70 -117 -78 -105 -52 -123 -57 -103 -30 -111 -19 -78 -5 -47 3 -12 8Z" fill="url(#{wingGradientId})" stroke="#1b110b" strokeWidth="4" strokeLinejoin="miter"/>
+        <path d="M0 0 -12 -15 -29 -34 -44 -61 -56 -89 -64 -115 -73 -96 -81 -110 -88 -83 -98 -97 -104 -70 -117 -78 -105 -52 -123 -57 -103 -30 -111 -19 -78 -5 -47 3 -12 8Z" fill={`url(#${wingGradientId})`} stroke="#1b110b" strokeWidth="4" strokeLinejoin="miter"/>
         <path d="M-12 -8 -48 -67 -66 -105 M-28 -10 -72 -76 -88 -94 M-47 -5 -96 -48 -112 -66 M-64 0 -104 -27" fill="none" stroke="#f1c45b" strokeWidth="4"/>
         <path d="M-25 -29 -59 -83 M-43 -43 -78 -91 M-65 -59 -91 -91" fill="none" stroke="#744319" strokeWidth="3"/>
         <path d="M-16 -12 -44 -54 -60 -78" fill="none" stroke="#f6d77c" strokeWidth="2"/>

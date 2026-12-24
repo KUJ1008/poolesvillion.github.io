@@ -252,7 +252,7 @@ export default function App() {
     <main className={screen === 'play' ? 'main-game' : ''}>
       {screen === 'home' && <section className="landing">
         <div className="sky-scene home-scene">
-          <div className="home-world-art"/>
+          <div className="home-world-art"/><img className="home-canopy-wind" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" draggable={false}/>
           <SkyCloud className="home-cloud home-cloud-one"/><SkyCloud className="home-cloud home-cloud-two"/><SkyCloud className="home-cloud home-cloud-three"/>
           
           
@@ -273,7 +273,7 @@ export default function App() {
         <div className="flight-world">
           <div className="world-scroll" style={{ transform: `translateY(${-86 + altitude * 0.86}%)` }}>
             <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" draggable={false}/>
-            <div className="foreground-trees" aria-hidden="true"><i className="sway-tree tree-left"/><i className="sway-tree tree-mid"/><i className="sway-tree tree-right"/></div>
+            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" draggable={false}/>
             <SkyCloud className="cloud-a"/><SkyCloud className="cloud-b"/><SkyCloud className="cloud-c"/><SkyCloud className="cloud-d"/>
             
             
@@ -298,7 +298,7 @@ export default function App() {
         <div className="reveal-world">
           <div className="world-scroll" style={{ transform: `translateY(${-86 + altitude * 0.86}%)` }}>
             <img className="world-panorama" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" draggable={false}/>
-            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "forest-foreground.webp"} alt="" draggable={false}/>
+            <img className="forest-canopy-wind" src={import.meta.env.BASE_URL + "flight-world.webp"} alt="" draggable={false}/>
             <SkyCloud className="cloud-a"/><SkyCloud className="cloud-b"/><SkyCloud className="cloud-c"/><SkyCloud className="cloud-d"/>
             
             
